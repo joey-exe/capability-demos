@@ -17,8 +17,8 @@ TestResults/
 
 # Node / React / Vite
 node_modules/
-frontend/dist/
-frontend/.vite/
+dist/
+.vite/
 *.tsbuildinfo
 *.local
 npm-debug.log*
