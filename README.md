@@ -29,18 +29,7 @@ These are independent capability demonstrations. They are not affiliated with or
 
 ## Published site
 
-The pages read the sample reports and the public county seed in the browser. Demos 1 through 4 show the sample reports. Demo 5 reads the public county seed. SQL Server, Entra ID, edits, and Word or PDF exports still run from the local stack.
-
-GitHub declined Pages for this private repository because the current plan does not include Pages on private repos. After that is available, the workflow in `.github/workflows/publish-pages.yml` publishes https://joey-exe.github.io/capability-demos/ for people who can access the repo.
-
-Until then, build and preview the same site on this machine:
-
-```bash
-node scripts/build-pages-site.mjs
-node scripts/preview-pages.mjs
-```
-
-Open http://127.0.0.1:4180/capability-demos/.
+The public site is https://joey-exe.github.io/capability-demos/. The pages read the sample reports and the public county seed in the browser. Demos 1 through 4 show the sample reports. Demo 5 reads the public county seed. SQL Server, Entra ID, edits, and Word or PDF exports still run from the local stack.
 
 ## Quick start
 
