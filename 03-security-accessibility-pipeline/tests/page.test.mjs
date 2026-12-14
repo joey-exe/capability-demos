@@ -21,6 +21,8 @@ test('recovery page exposes the disclaimer, skip link, and a data table', () => 
   assert.match(html, /criticality-mission-essential/);
   assert.match(html, /document.addEventListener\('DOMContentLoaded'/);
   assert.match(html, /The recovery plan did not load/);
+  assert.match(html, /data\/plan\.json/);
+  assert.match(html, /data\/audit\.json/);
   assert.match(html, /Capability demo. Not a production NCDIT or NCEM system. Not past performance./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

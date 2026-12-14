@@ -123,13 +123,23 @@
       return p;
     }
 
+    async function loadJson(apiPath, staticPath) {
+      try {
+        const live = await fetch(apiPath);
+        const type = live.headers.get('content-type') || '';
+        if (live.ok && type.includes('json')) return live.json();
+      } catch (error) {
+        // A static host has no API process.
+      }
+      const snapshot = await fetch(staticPath);
+      if (!snapshot.ok) throw new Error('snapshot');
+      return snapshot.json();
+    }
+
     async function loadPlan() {
       const status = document.getElementById('status');
       try {
-        const plan = await fetch('/api/plan').then((res) => {
-          if (!res.ok) throw new Error('plan');
-          return res.json();
-        });
+        const plan = await loadJson('/api/plan', 'data/plan.json');
         status.textContent = plan.methodology;
         document.getElementById('counts').replaceChildren(
           count('Sequenced systems', plan.sequence.length),
@@ -175,10 +185,7 @@
     async function loadChecks() {
       const checksBody = document.getElementById('checks');
       try {
-        const checks = await fetch('/api/audit').then((res) => {
-          if (!res.ok) throw new Error('audit');
-          return res.json();
-        });
+        const checks = await loadJson('/api/audit', 'data/audit.json');
         checksBody.replaceChildren();
         for (const item of checks) {
           const tr = document.createElement('tr');

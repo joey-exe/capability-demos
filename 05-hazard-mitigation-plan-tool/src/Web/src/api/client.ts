@@ -10,6 +10,13 @@ import {
   StatewideStats,
   UserRoleAssignment
 } from '../types';
+import {
+  STATIC_PERSONAS,
+  STATIC_READ_ONLY,
+  downloadStaticCountiesCsv,
+  isStaticDemo,
+  staticApi
+} from './staticDemo';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
@@ -26,6 +33,9 @@ export function setAuthHeadersProvider(provider: AuthHeadersProvider) {
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  if (isStaticDemo()) {
+    return staticApi(path, init) as Promise<T>;
+  }
   const authHeaders = await activeHeadersProvider.getHeaders();
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
@@ -55,6 +65,13 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export async function downloadExportFile(path: string, fallbackFilename: string): Promise<void> {
+  if (isStaticDemo()) {
+    if (path.includes('counties.csv')) {
+      await downloadStaticCountiesCsv();
+      return;
+    }
+    throw new Error(STATIC_READ_ONLY);
+  }
   const authHeaders = await activeHeadersProvider.getHeaders();
   const res = await fetch(`${API_BASE}${path}`, {
     headers: authHeaders
@@ -81,7 +98,9 @@ export async function downloadExportFile(path: string, fallbackFilename: string)
 
 export const api = {
   getDevPersonas: () =>
-    fetch(`${API_BASE}/api/auth/dev-personas`).then(async (r) => {
+    isStaticDemo()
+      ? Promise.resolve(STATIC_PERSONAS)
+      : fetch(`${API_BASE}/api/auth/dev-personas`).then(async (r) => {
       if (!r.ok) return [] as UserRoleAssignment[];
       return r.json() as Promise<UserRoleAssignment[]>;
     }),

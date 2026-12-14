@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, setAuthHeadersProvider } from '../api/client';
+import { STATIC_PERSONAS, isStaticDemo, staticUser } from '../api/staticDemo';
 import { isDevAuthEnabled, isEntraConfigured, loginRequest, msalInstance } from './msalConfig';
 import { CurrentUser, UserRoleAssignment } from '../types';
 
@@ -28,6 +29,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loadSession = useCallback(async () => {
     setIsLoading(true);
     setError(null);
+    if (isStaticDemo()) {
+      setDevPersonas(STATIC_PERSONAS);
+      const savedEmail = sessionStorage.getItem(DEV_STORAGE_KEY);
+      setUser(savedEmail ? staticUser(savedEmail) : null);
+      setIsLoading(false);
+      return;
+    }
     try {
       if (isDevAuthEnabled) {
         const personas = await api.getDevPersonas();
@@ -77,6 +85,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [loadSession]);
 
   const signInWithMicrosoft = useCallback(async () => {
+    if (isStaticDemo()) {
+      setError('Microsoft Entra ID sign-in runs with the local API. Use a role preview on this published copy.');
+      return;
+    }
     if (!isEntraConfigured || !msalInstance) {
       setError('Microsoft Entra ID client/tenant IDs are not configured in environment variables yet.');
       return;
@@ -110,6 +122,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInAsDevPersona = useCallback(async (email: string) => {
     setError(null);
     setIsLoading(true);
+    if (isStaticDemo()) {
+      sessionStorage.setItem(DEV_STORAGE_KEY, email);
+      setUser(staticUser(email));
+      setIsLoading(false);
+      return;
+    }
     try {
       sessionStorage.setItem(DEV_STORAGE_KEY, email);
       setAuthHeadersProvider({

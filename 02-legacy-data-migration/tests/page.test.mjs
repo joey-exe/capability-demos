@@ -19,6 +19,7 @@ test('migration page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /status-under-review/);
   assert.match(html, /status-in-progress/);
   assert.match(html, /The sample extract did not load/);
+  assert.match(html, /data\/report\.json/);
   assert.match(html, /document.addEventListener\('DOMContentLoaded'/);
   assert.match(html, /href="#main-content"/);
   assert.match(html, /id="main-content"/);

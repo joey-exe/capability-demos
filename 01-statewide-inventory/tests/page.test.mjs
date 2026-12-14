@@ -19,6 +19,7 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /criticality-important/);
   assert.match(html, /criticality-deferrable/);
   assert.match(html, /The sample inventory did not load/);
+  assert.match(html, /data\/report\.json/);
   assert.match(html, /document.addEventListener\('DOMContentLoaded'/);
   assert.match(html, /href="#main-content"/);
   assert.match(html, /id="main-content"/);

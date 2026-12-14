@@ -131,13 +131,23 @@
       return 'status-' + status.toLowerCase().replaceAll(' ', '-');
     }
 
+    async function loadJson(apiPath, staticPath) {
+      try {
+        const live = await fetch(apiPath);
+        const type = live.headers.get('content-type') || '';
+        if (live.ok && type.includes('json')) return live.json();
+      } catch (error) {
+        // A static host has no API process.
+      }
+      const snapshot = await fetch(staticPath);
+      if (!snapshot.ok) throw new Error('snapshot');
+      return snapshot.json();
+    }
+
     async function loadReport() {
       const status = document.getElementById('status');
       try {
-        const report = await fetch('/api/report').then((res) => {
-          if (!res.ok) throw new Error('report');
-          return res.json();
-        });
+        const report = await loadJson('/api/report', 'data/report.json');
         status.textContent = 'Sample extract loaded. Capability demo. Not a production NCEM system. Not past performance.';
         document.getElementById('counts').replaceChildren(
           count('Source rows', report.totalRows),

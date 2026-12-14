@@ -24,6 +24,9 @@ test('roadmap page uses the shared report theme and loads on open', () => {
   assert.match(html, /milestone-blocked/);
   assert.match(html, /document.addEventListener\('DOMContentLoaded'/);
   assert.match(html, /The roadmap did not load/);
+  assert.match(html, /data\/roadmap\.json/);
+  assert.match(html, /data\/draft\.json/);
+  assert.match(html, /The local files do not contain an answer to that question/);
   assert.match(html, /Capability demo. Not a production NCDIT or NCEM system. Not past performance./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

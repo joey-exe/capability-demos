@@ -61,7 +61,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    fetch('/data/nc-counties.geojson')
+    fetch(`${import.meta.env.BASE_URL || '/'}data/nc-counties.geojson`)
       .then((r) => r.json())
       .then((data: NcCountyFeatureCollection) => setGeojson(data))
       .catch(() => notify('Failed to load North Carolina county boundaries.'));
@@ -149,6 +149,11 @@ export function App() {
           <div>
             <span className="topbar-eyebrow">.NET 10, React 18, EF Core 10, SQL Server 2022</span>
             <h1 className="topbar-title">Hazard Risk Explorer (Full Stack Demo)</h1>
+            {import.meta.env.VITE_STATIC_DEMO === 'true' && (
+              <p className="muted">
+                This published copy reads the public county seed in the browser. SQL Server, Entra ID, edits, and Word or PDF exports run on the local stack.
+              </p>
+            )}
           </div>
         </div>
 

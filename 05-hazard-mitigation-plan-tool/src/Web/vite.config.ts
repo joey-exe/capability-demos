@@ -5,6 +5,7 @@ const fromWeb = (rel: string) =>
   new URL(rel, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   resolve: {
     alias: {

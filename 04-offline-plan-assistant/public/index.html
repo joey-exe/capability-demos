@@ -108,13 +108,23 @@
       return 'milestone-blocked';
     }
 
+    async function loadJson(apiPath, staticPath) {
+      try {
+        const live = await fetch(apiPath);
+        const type = live.headers.get('content-type') || '';
+        if (live.ok && type.includes('json')) return live.json();
+      } catch (error) {
+        // A static host has no API process.
+      }
+      const snapshot = await fetch(staticPath);
+      if (!snapshot.ok) throw new Error('snapshot');
+      return snapshot.json();
+    }
+
     async function loadRoadmap() {
       const status = document.getElementById('status');
       try {
-        const roadmap = await fetch('/api/roadmap').then((res) => {
-          if (!res.ok) throw new Error('roadmap');
-          return res.json();
-        });
+        const roadmap = await loadJson('/api/roadmap', 'data/roadmap.json');
         status.textContent = 'Sample roadmap loaded. ' + roadmap.disclaimer;
         const week4 = roadmap.items.filter((item) => item.milestone === 'Week 4').length;
         const week8 = roadmap.items.filter((item) => item.milestone === 'Week 8').length;
@@ -150,16 +160,44 @@
       const meta = document.getElementById('draft-meta');
       const line = document.getElementById('draft-line');
       try {
-        const draft = await fetch('/api/draft').then((res) => {
-          if (!res.ok) throw new Error('draft');
-          return res.json();
-        });
+        const draft = await loadJson('/api/draft', 'data/draft.json');
         meta.textContent = `${draft.countyName} (${draft.countyFips}) - ${draft.hazardType}`;
         line.textContent = String(draft.draftText || '').split(/\r?\n/)[0] || '';
       } catch (error) {
         meta.textContent = 'The local county draft did not load.';
         line.textContent = '';
       }
+    }
+
+    async function answerFromSnapshot(question) {
+      const plan = await fetch('data/recovery-plan.json').then((res) => {
+        if (!res.ok) throw new Error('plan');
+        return res.json();
+      });
+      const roadmap = await fetch('data/roadmap.json').then((res) => {
+        if (!res.ok) throw new Error('roadmap');
+        return res.json();
+      });
+      const corpus = await fetch('data/corpus.txt').then((res) => {
+        if (!res.ok) throw new Error('corpus');
+        return res.text();
+      });
+      const asked = String(question || '').toLowerCase();
+      const named = plan.sequence.find((row) => asked.includes(row.systemName.toLowerCase()));
+      if (named && /rto|recover|tier/.test(asked)) {
+        return `${named.systemName} is recovery order ${named.order}, tier ${named.tier}, demo RTO ${named.rtoHours} hours. ${plan.disclaimer}`;
+      }
+      if (/rto|rpo|business impact/.test(asked)) {
+        const line = corpus.split(/\r?\n/).find((row) => row.toLowerCase().includes('demo rto')) || corpus;
+        return `${line} ${plan.disclaimer}`;
+      }
+      if (named) {
+        const gaps = roadmap.items.filter((item) => item.systemId === named.systemId);
+        return gaps.length
+          ? `${named.systemName} roadmap: ${gaps.map((item) => `${item.gap} (${item.milestone})`).join('; ')}. ${plan.disclaimer}`
+          : `${named.systemName} has no technical gap in the local roadmap. ${plan.disclaimer}`;
+      }
+      return 'The local files do not contain an answer to that question.';
     }
 
     document.getElementById('load-roadmap').addEventListener('click', loadRoadmap);
@@ -172,15 +210,22 @@
       const answer = document.getElementById('answer');
       try {
         const question = document.getElementById('question').value;
-        const result = await fetch('/api/ask', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question })
-        }).then((res) => {
-          if (!res.ok) throw new Error('ask');
-          return res.json();
-        });
-        answer.textContent = result.answer;
+        try {
+          const live = await fetch('/api/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question })
+          });
+          const askType = live.headers.get('content-type') || '';
+          if (live.ok && askType.includes('json')) {
+            const result = await live.json();
+            answer.textContent = result.answer;
+            return;
+          }
+        } catch (error) {
+          // A static host has no API process.
+        }
+        answer.textContent = await answerFromSnapshot(question);
       } catch (error) {
         answer.textContent = 'The local files did not answer.';
       }

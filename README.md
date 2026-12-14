@@ -27,6 +27,10 @@ These are independent capability demonstrations. They are not affiliated with or
 | [05-hazard-mitigation-plan-tool/](05-hazard-mitigation-plan-tool/README.md) | Hazard Risk Explorer (Full Stack Demo) | .NET 10, EF Core 10, React 18, Bootstrap 5.3, SQL Server 2022, Entra ID, plan workflow, Word export, and audit log |
 | [docs/](docs/DEMO-PLAN.md) | Both | NCEM requirements map, NCDIT capability map, and the Monday hazard-tool walkthrough |
 
+## Published site
+
+GitHub Pages serves a static copy at https://joey-exe.github.io/capability-demos/. The repo stays private, so only people with access can open it. Demos 1 through 4 show the sample reports. Demo 5 reads the public county seed in the browser. SQL Server, Entra ID, edits, and Word or PDF exports still run from the local stack.
+
 ## Quick start
 
 ```bash

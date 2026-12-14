@@ -18,6 +18,8 @@ TestResults/
 # Node / React / Vite
 node_modules/
 dist/
+site/
+05-hazard-mitigation-plan-tool/src/Web/public/static-demo/
 .vite/
 *.tsbuildinfo
 *.local
