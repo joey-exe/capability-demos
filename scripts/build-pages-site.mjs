@@ -132,7 +132,7 @@ function hubPage() {
         <li><a href="02/index.html">Demo 2: Legacy data migration</a></li>
         <li><a href="03/index.html">Demo 3: Recovery sequence and technical gaps</a></li>
         <li><a href="04/index.html">Demo 4: Recovery roadmap and local questions</a></li>
-        <li><a href="05/index.html">Demo 5: Hazard Risk Explorer (Full Stack Demo)</a>. This copy reads the public county seed. SQL Server, Entra ID, edits, and Word or PDF exports run on the local stack.</li>
+        <li><a href="05/index.html">Demo 5: Hazard Risk Explorer (Full Stack Demo)</a>. This copy reads the public county seed. Word and PDF reports download in the browser. SQL Server, Entra ID, and edits run on the local stack.</li>
       </ul>
     </main>
     <footer>

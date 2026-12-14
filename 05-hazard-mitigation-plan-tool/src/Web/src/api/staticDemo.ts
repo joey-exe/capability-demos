@@ -11,9 +11,11 @@ import {
   StatewideStats,
   UserRoleAssignment
 } from '../types';
+import { buildCountyPlanDocx } from './staticDocx';
+import { buildCountyPdf, buildStatewidePdf } from './staticPdf';
 
 export const STATIC_READ_ONLY =
-  'This published copy is read-only. SQL Server, Entra ID, edits, and Word or PDF exports run on the local stack.';
+  'This published copy is read-only. SQL Server, Entra ID, and edits run on the local stack.';
 
 export function isStaticDemo(): boolean {
   return import.meta.env.VITE_STATIC_DEMO === 'true';
@@ -523,6 +525,70 @@ export async function staticApi(path: string, init?: RequestInit): Promise<unkno
   if (pathname === '/api/auth/me') return staticUser(STATIC_PERSONAS[0].email);
 
   throw new Error('This published copy does not include that request.');
+}
+
+function publishedRequester(): string {
+  try {
+    const email = sessionStorage.getItem('hre_dev_user_email');
+    return STATIC_PERSONAS.find((persona) => persona.email === email)?.displayName ?? 'Published seed viewer';
+  } catch {
+    return 'Published seed viewer';
+  }
+}
+
+function generatedStamp(): string {
+  return `${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+}
+
+function saveBytes(bytes: Uint8Array, filename: string, type: string) {
+  const copy = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(copy).set(bytes);
+  const blob = new Blob([copy], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export async function downloadStaticReport(path: string, filename: string): Promise<void> {
+  const url = new URL(path, 'http://static.local');
+  const seed = await loadSeed();
+  const requestedBy = publishedRequester();
+  const generatedAtUtc = generatedStamp();
+
+  if (url.pathname === '/api/exports/statewide-report.pdf') {
+    saveBytes(
+      buildStatewidePdf(summaries(seed, new URLSearchParams()), projectsFor(seed), requestedBy, generatedAtUtc),
+      filename,
+      'application/pdf'
+    );
+    return;
+  }
+
+  const countyPdf = url.pathname.match(/^\/api\/exports\/counties\/(\d{5})\/report\.pdf$/);
+  if (countyPdf) {
+    saveBytes(buildCountyPdf(detailFor(seed, countyPdf[1]), requestedBy, generatedAtUtc), filename, 'application/pdf');
+    return;
+  }
+
+  const planDocx = url.pathname.match(/^\/api\/exports\/counties\/(\d{5})\/plan\.docx$/);
+  if (planDocx) {
+    const plan = planRows(seed).find((item) => item.countyFips === planDocx[1]);
+    if (!plan) throw new Error(`County plan for FIPS '${planDocx[1]}' was not found.`);
+    const county = detailFor(seed, planDocx[1]);
+    saveBytes(
+      buildCountyPlanDocx(plan, county.disasters, requestedBy, generatedAtUtc),
+      filename,
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    );
+    return;
+  }
+
+  throw new Error(STATIC_READ_ONLY);
 }
 
 function csvCell(value: string | number): string {

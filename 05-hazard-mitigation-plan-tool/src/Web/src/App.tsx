@@ -151,7 +151,7 @@ export function App() {
             <h1 className="topbar-title">Hazard Risk Explorer (Full Stack Demo)</h1>
             {import.meta.env.VITE_STATIC_DEMO === 'true' && (
               <p className="muted">
-                This published copy reads the public county seed in the browser. SQL Server, Entra ID, edits, and Word or PDF exports run on the local stack.
+                This published copy reads the public county seed in the browser. Word and PDF reports download from this page. SQL Server, Entra ID, and edits run on the local stack.
               </p>
             )}
           </div>

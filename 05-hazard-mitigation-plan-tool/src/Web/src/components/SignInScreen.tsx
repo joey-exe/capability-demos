@@ -31,7 +31,7 @@ export function SignInScreen() {
         </p>
         {import.meta.env.VITE_STATIC_DEMO === 'true' && (
           <p className="helper-text">
-            This published copy reads the public county seed in the browser. SQL Server, Entra ID, edits, and Word or PDF exports run on the local stack.
+            This published copy reads the public county seed in the browser. Word and PDF reports download from this page. SQL Server, Entra ID, and edits run on the local stack.
           </p>
         )}
 

@@ -14,6 +14,7 @@ import {
   STATIC_PERSONAS,
   STATIC_READ_ONLY,
   downloadStaticCountiesCsv,
+  downloadStaticReport,
   isStaticDemo,
   staticApi
 } from './staticDemo';
@@ -68,6 +69,10 @@ export async function downloadExportFile(path: string, fallbackFilename: string)
   if (isStaticDemo()) {
     if (path.includes('counties.csv')) {
       await downloadStaticCountiesCsv();
+      return;
+    }
+    if (path.endsWith('.pdf') || path.endsWith('.docx')) {
+      await downloadStaticReport(path, fallbackFilename);
       return;
     }
     throw new Error(STATIC_READ_ONLY);
