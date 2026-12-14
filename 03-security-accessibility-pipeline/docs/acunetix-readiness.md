@@ -2,7 +2,7 @@
 
 > Capability demo. Not a production NCEM system. Not past performance.
 
-This document maps Demo 1's security controls to common **Acunetix** and **OWASP ZAP** Critical/High finding categories:
+This document maps Demo 5's security controls to common **Acunetix** and **OWASP ZAP** Critical/High finding categories:
 
 1. **Authentication & Fail-Closed Production Behavior**
    - `Program.cs` rejects `Auth:EnableDevBypass=true` outside `Development`. When Entra ID is unconfigured in Production, `JwtBearer` uses an isolated local signing key (`ValidIssuer = "unconfigured"`) and rejects all bearer tokens (`401 Unauthorized`).

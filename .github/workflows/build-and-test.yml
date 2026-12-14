@@ -7,20 +7,20 @@ on:
     branches: [main]
 
 jobs:
-  demo1-api:
+  demo5-api:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - working-directory: 01-hazard-mitigation-plan-tool
+      - working-directory: 05-hazard-mitigation-plan-tool
         run: |
           dotnet restore HazardMitigationPlanTool.sln
           dotnet build HazardMitigationPlanTool.sln --configuration Release --no-restore
           dotnet test HazardMitigationPlanTool.sln --configuration Release --no-build --verbosity normal
 
-  demo1-web:
+  demo5-web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,21 +28,25 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: 01-hazard-mitigation-plan-tool/src/Web/package-lock.json
-      - working-directory: 01-hazard-mitigation-plan-tool/src/Web
+          cache-dependency-path: 05-hazard-mitigation-plan-tool/src/Web/package-lock.json
+      - working-directory: 05-hazard-mitigation-plan-tool/src/Web
         run: |
           npm ci
           npm run build
           npm test
 
-  demos-2-and-4:
+  node-demos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - working-directory: 01-statewide-inventory
+        run: npm test
       - working-directory: 02-legacy-data-migration
+        run: npm test
+      - working-directory: 03-security-accessibility-pipeline
         run: npm test
       - working-directory: 04-offline-plan-assistant
         run: npm test

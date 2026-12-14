@@ -2,7 +2,7 @@
 
 > Capability demo. Not a production NCEM system. Not past performance.
 
-- **Product:** North Carolina Hazard Risk Explorer (Demo 1)
+- **Product:** Hazard Risk Explorer (Full Stack Demo)
 - **Standards Evaluated:** Revised Section 508, North Carolina Digital Accessibility and Usability Standard, WCAG 2.1 Level A and Level AA
 - **Automated Tooling:** `@axe-core/playwright` 4.10.1 (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`), Lighthouse Accessibility
 

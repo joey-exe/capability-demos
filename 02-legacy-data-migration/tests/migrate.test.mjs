@@ -32,3 +32,11 @@ test('migrates valid plans/actions and quarantines bad FIPS, dates, negative cos
   assert.equal(res.plans[1].status, 'Under Review');
   assert.ok(res.actions[0].title.startsWith("'=CMD"));
 });
+
+test('is idempotent for the same extract', () => {
+  const csv = fs.readFileSync(
+    path.resolve(__dirname, '../sample-legacy-data/legacy_plans_and_actions.csv'),
+    'utf8'
+  );
+  assert.equal(JSON.stringify(migrateLegacyExtract(csv)), JSON.stringify(migrateLegacyExtract(csv)));
+});

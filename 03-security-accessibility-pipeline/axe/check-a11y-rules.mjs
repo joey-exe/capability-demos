@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const webSrc = path.resolve(__dirname, '../../01-hazard-mitigation-plan-tool/src/Web/src');
+const webSrc = path.resolve(__dirname, '../../05-hazard-mitigation-plan-tool/src/Web/src');
 
 export function runStaticAccessibilityChecks() {
   const appTsx = fs.readFileSync(path.join(webSrc, 'App.tsx'), 'utf8');

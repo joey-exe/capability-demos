@@ -18,11 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - working-directory: 01-hazard-mitigation-plan-tool
+      - working-directory: 05-hazard-mitigation-plan-tool
         run: |
           dotnet restore HazardMitigationPlanTool.sln
           dotnet list HazardMitigationPlanTool.sln package --vulnerable --include-transitive
-      - working-directory: 01-hazard-mitigation-plan-tool/src/Web
+      - working-directory: 05-hazard-mitigation-plan-tool/src/Web
         run: |
           npm ci
           npm audit --omit=dev

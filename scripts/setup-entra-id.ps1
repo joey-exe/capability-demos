@@ -51,7 +51,7 @@ $body | Set-Content -Path $tmpJson -Encoding UTF8
 az rest --method PATCH --uri "https://graph.microsoft.com/v1.0/applications/$objectId" --headers "Content-Type=application/json" --body "@$tmpJson" | Out-Null
 Remove-Item $tmpJson -Force -ErrorAction SilentlyContinue
 
-$envLocalPath = "$RepoRoot\01-hazard-mitigation-plan-tool\src\Web\.env.local"
+$envLocalPath = "$RepoRoot\05-hazard-mitigation-plan-tool\src\Web\.env.local"
 @"
 VITE_API_BASE_URL=http://localhost:5080
 VITE_AZURE_CLIENT_ID=$appId
@@ -60,7 +60,7 @@ VITE_AZURE_API_SCOPE=api://$appId/Risk.Access
 VITE_ENABLE_DEV_AUTH=true
 "@ | Set-Content -Path $envLocalPath -Encoding UTF8
 
-Push-Location "$RepoRoot\01-hazard-mitigation-plan-tool\src\Api"
+Push-Location "$RepoRoot\05-hazard-mitigation-plan-tool\src\Api"
 dotnet user-secrets init 2>$null | Out-Null
 dotnet user-secrets set "AzureAd:Instance" "https://login.microsoftonline.com/"
 dotnet user-secrets set "AzureAd:TenantId" $tenantId

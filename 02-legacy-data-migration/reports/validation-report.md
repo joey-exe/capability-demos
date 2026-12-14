@@ -1,11 +1,13 @@
 # Legacy Migration Validation Report
 
 > Capability demo. Not a production NCEM system. Not past performance.
+> These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.
 
 - Total source rows: **8**
 - Normalized County Plans: **2**
 - Normalized Mitigation Actions: **2**
 - Quarantined rows: **4**
+- Plans plus actions plus quarantined equals source rows: **true**
 
 ## Quarantined Records
 

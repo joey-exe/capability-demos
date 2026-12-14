@@ -138,10 +138,8 @@ export function migrateLegacyExtract(csvText) {
   return { totalRows: rows.length, plans, actions, quarantined };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const input = fs.readFileSync(path.join(demoRoot, 'sample-legacy-data/legacy_plans_and_actions.csv'), 'utf8');
-  const result = migrateLegacyExtract(input);
-
+export function writeMigrationReports(result) {
+  const balanced = result.plans.length + result.actions.length + result.quarantined.length === result.totalRows;
   fs.mkdirSync(path.join(demoRoot, 'reports'), { recursive: true });
   fs.writeFileSync(
     path.join(demoRoot, 'reports/normalized-import.json'),
@@ -152,11 +150,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     '# Legacy Migration Validation Report',
     '',
     '> Capability demo. Not a production NCEM system. Not past performance.',
+    '> These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don\'t use NCDIT or NCEM systems or data.',
     '',
     `- Total source rows: **${result.totalRows}**`,
     `- Normalized County Plans: **${result.plans.length}**`,
     `- Normalized Mitigation Actions: **${result.actions.length}**`,
     `- Quarantined rows: **${result.quarantined.length}**`,
+    `- Plans plus actions plus quarantined equals source rows: **${balanced}**`,
     '',
     '## Quarantined Records',
     '',
@@ -167,5 +167,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   ].join('\n');
 
   fs.writeFileSync(path.join(demoRoot, 'reports/validation-report.md'), report);
+  return report;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const input = fs.readFileSync(path.join(demoRoot, 'sample-legacy-data/legacy_plans_and_actions.csv'), 'utf8');
+  const result = migrateLegacyExtract(input);
+  writeMigrationReports(result);
   console.log(`Migrated ${result.plans.length} plans, ${result.actions.length} actions, quarantined ${result.quarantined.length} rows.`);
 }

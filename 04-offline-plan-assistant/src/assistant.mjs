@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const demoRoot = path.resolve(__dirname, '..');
-const seedPath = path.resolve(demoRoot, '../01-hazard-mitigation-plan-tool/data/seed/nc_seed_data.json');
+const seedPath = path.resolve(demoRoot, '../05-hazard-mitigation-plan-tool/data/seed/nc_seed_data.json');
 
 const REGION_CORPUS_FILE = {
   'Coastal Plain': 'dare-coastal.md',

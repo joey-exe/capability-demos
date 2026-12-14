@@ -10,7 +10,7 @@ services:
       - "1433:1433"
     volumes:
       - sqlserver_data:/var/opt/mssql
-      - ./01-hazard-mitigation-plan-tool/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./05-hazard-mitigation-plan-tool/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q 'SELECT 1' || exit 1"]
       interval: 10s
@@ -19,7 +19,7 @@ services:
 
   api:
     build:
-      context: ./01-hazard-mitigation-plan-tool
+      context: ./05-hazard-mitigation-plan-tool
       dockerfile: deploy/docker/Api.Dockerfile
     container_name: hre-api-dotnet10
     depends_on:
@@ -36,7 +36,7 @@ services:
 
   web:
     build:
-      context: ./01-hazard-mitigation-plan-tool
+      context: ./05-hazard-mitigation-plan-tool
       dockerfile: deploy/docker/Web.Dockerfile
     container_name: hre-web-react18
     depends_on:
