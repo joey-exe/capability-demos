@@ -28,6 +28,6 @@ test('migration page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /\.skip-link:focus/);
   assert.match(html, /Plans plus actions plus quarantined equals source rows/);
   assert.match(html, /Not in this sample extract/);
-  assert.match(html, /Capability demo. Not a production NCEM system. Not past performance./);
+  assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

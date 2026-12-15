@@ -3,7 +3,7 @@ import { buildCountyPlanDocx } from '../../src/Web/src/api/staticDocx';
 import { buildCountyPdf, buildStatewidePdf } from '../../src/Web/src/api/staticPdf';
 import { CountyDetail, CountyPlanDetail, CountySummary, DisasterDeclaration, MitigationProject } from '../../src/Web/src/types';
 
-const disclaimer = 'Capability demo. Not a production NCEM system. Not past performance.';
+const disclaimer = 'Capability demo.';
 
 const county: CountySummary = {
   fips: '37183',

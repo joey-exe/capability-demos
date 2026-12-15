@@ -1,6 +1,6 @@
 # Demo 1: Statewide Prioritized Inventory
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 Mycelium Research Lab built this working demonstration to show Deliverable 1 of NCDIT RFP Lite 41-900311: a messy system extract becomes a prioritized inventory of critical processes and supporting systems. The NCEM county-plan migrator stays in `02-legacy-data-migration`.
 

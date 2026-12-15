@@ -43,7 +43,7 @@ test('accepts in-range processes and quarantines bad ranks, duplicates, and blan
   assert.equal(result.systems.length, 9);
   assert.equal(result.quarantined.length, 3);
   assert.equal(result.systems.length + result.quarantined.length, result.totalRows);
-  assert.equal(result.disclaimer, 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.');
+  assert.equal(result.disclaimer, 'Capability demo.');
 
   const ids = result.systems.map((s) => s.systemId).sort();
   assert.deepEqual(ids, [
@@ -121,7 +121,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const demoRoot = path.resolve(__dirname, '..');
 
 export const DISCLAIMER =
-  'Capability demo. Not a production NCDIT or NCEM system. Not past performance.';
+  'Capability demo.';
 
 const CRITICALITY = new Set(['Mission-essential', 'Important', 'Deferrable']);
 const ENTITY_TYPES = new Set(['Agency', 'Board', 'Commission']);
@@ -337,7 +337,7 @@ import { createInventoryServer } from '../src/server.mjs';
 test('serves the inventory page and JSON report on localhost', async () => {
   const server = createInventoryServer({
     loadReport: () => ({
-      disclaimer: 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.',
+      disclaimer: 'Capability demo.',
       totalRows: 1,
       entities: [],
       systems: [],
@@ -352,7 +352,7 @@ test('serves the inventory page and JSON report on localhost', async () => {
   const html = await page.text();
   assert.equal(page.status, 200);
   assert.match(html, /Statewide prioritized inventory/);
-  assert.match(html, /Not a production NCDIT or NCEM system/);
+  assert.match(html, /Capability demo./);
   assert.match(html, /href="#main-content"/);
   assert.match(html, /id="main-content"/);
 
@@ -433,7 +433,7 @@ Create `02-legacy-data-migration/public/index.html`:
     <p id="counts"></p>
   </main>
   <footer>
-    <p>Capability demo. Not a production NCDIT or NCEM system. Not past performance.</p>
+    <p>Capability demo.</p>
     <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
   </footer>
   <script>
@@ -537,7 +537,7 @@ Replace `02-legacy-data-migration/README.md` with:
 ```markdown
 # Demo 2: Statewide Prioritized Inventory
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 Mycelium Research Lab built this working demonstration to show Deliverable 1 of NCDIT RFP Lite 41-900311: a messy system extract becomes a prioritized inventory of critical processes and supporting systems. The older county-plan migrator remains available through `npm run migrate`.
 

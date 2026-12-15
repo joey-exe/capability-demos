@@ -1,6 +1,6 @@
 # Demo 5: Hazard Risk Explorer (Full Stack Demo)
 
-> **Capability demo. Not a production NCEM system. Not past performance.**
+> **Capability demo.**
 
 A full-stack civic hazard intelligence, disaster history, county mitigation planning, and mitigation project governance platform covering all **100 North Carolina counties** (`FIPS 37001-37199`).
 
@@ -123,4 +123,4 @@ The State hosts on premises; to deploy without Docker or SQLite:
 
 ---
 
-*Capability demo. Not a production NCEM system. Not past performance.*
+*Capability demo.*

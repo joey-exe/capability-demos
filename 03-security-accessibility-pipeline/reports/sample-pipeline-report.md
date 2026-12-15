@@ -1,6 +1,6 @@
 # Sample Security & Accessibility Pipeline Report
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 - **NuGet Vulnerability Scan (`dotnet list --vulnerable --include-transitive`):** 0 Critical, 0 High, 0 Moderate
 - **npm Production Audit (`npm audit --omit=dev`):** 0 vulnerabilities

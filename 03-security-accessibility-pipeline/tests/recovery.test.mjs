@@ -5,7 +5,7 @@ import { buildRecoveryPlan } from '../src/recovery.mjs';
 import { createRecoveryServer } from '../src/server.mjs';
 
 const inventory = {
-  disclaimer: 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.',
+  disclaimer: 'Capability demo.',
   totalRows: 9,
   entities: [],
   quarantined: [],

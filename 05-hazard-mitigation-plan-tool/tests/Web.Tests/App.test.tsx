@@ -299,7 +299,7 @@ describe('Hazard Risk Explorer (Full Stack Demo) frontend', () => {
 
     expect(screen.getByRole('button', { name: /Sign in with Microsoft/i })).toBeInTheDocument();
     expect(screen.getByText(/Development personas stand in for Microsoft Entra ID on this machine\./i)).toBeInTheDocument();
-    expect(screen.getByText(/Capability demo\. Not a production NCEM system\. Not past performance\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Capability demo\./i)).toBeInTheDocument();
     expect(screen.getByText(/Jordan Avery/i)).toBeInTheDocument();
     expect(screen.getByText(/Maya Lin/i)).toBeInTheDocument();
     expect(screen.getByText(/David Vance/i)).toBeInTheDocument();

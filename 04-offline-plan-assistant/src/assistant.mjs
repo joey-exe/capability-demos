@@ -53,7 +53,7 @@ export function draftOfflinePlanSection({ fips, hazardType }) {
   const draftText = [
     `## ${county.name} County (${county.fips}) - ${targetHazard.hazardType} Mitigation Section`,
     '',
-    `> Capability demo. Not a production NCEM system. Not past performance.`,
+    `> Capability demo.`,
     '',
     `- **Region & Exposure:** ${county.region} Region | Population ${county.population.toLocaleString('en-US')} | Composite NRI ${county.riskScore.toFixed(1)} (${county.riskRating})`,
     `- **Target Hazard Metrics:** ${targetHazard.hazardType} Score ${targetHazard.riskScore.toFixed(1)} (${targetHazard.riskRating}), Expected Annual Loss $${targetHazard.expectedAnnualLossUsd.toLocaleString('en-US')}, Frequency ${targetHazard.annualizedFrequency.toFixed(2)} events/yr`,

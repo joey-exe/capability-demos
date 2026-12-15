@@ -1,6 +1,6 @@
 # Offline Plan Assistant - Latency & Energy Methodology
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 - **Execution Mode:** 100% local CPU-only deterministic retrieval & template synthesis (zero cloud API calls, zero GPU required).
 - **Measured Cold Draft Time (`draftOfflinePlanSection`):** Typically `< 15 ms` on desktop CPU (parsing local JSON seed + markdown corpus).

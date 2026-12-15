@@ -1,6 +1,6 @@
 # Local recovery method
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 - Mission-essential functions use a demo RTO of 4 hours and a demo RPO of 1 hour.
 - Important functions use a demo RTO of 24 hours and a demo RPO of 4 hours.

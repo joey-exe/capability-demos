@@ -39,7 +39,7 @@ import { answerOffline, buildRoadmap } from '../src/roadmap.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const inventory = {
-  disclaimer: 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.',
+  disclaimer: 'Capability demo.',
   systems: [
     { systemId: 'SYS-PAY', businessOwnerRole: 'Sample finance lead', dependsOn: ['SYS-DIR'] },
     { systemId: 'SYS-GHOST', businessOwnerRole: 'Sample shelter lead', dependsOn: ['SYS-DIR'] }
@@ -73,7 +73,7 @@ test('assigns a closure action, owner, and milestone to every gap', () => {
   assert.deepEqual(pay.dependsOn, ['SYS-DIR']);
   const ghostVendor = roadmap.items.find((item) => item.systemId === 'SYS-GHOST' && item.gap === 'Missing vendor');
   assert.equal(ghostVendor.milestone, 'Week 4');
-  assert.match(roadmap.disclaimer, /Not past performance/);
+  assert.match(roadmap.disclaimer, /Capability demo./);
 });
 
 test('answers from local context and refuses questions the files do not cover', () => {
@@ -81,7 +81,7 @@ test('answers from local context and refuses questions the files do not cover', 
   const corpus = fs.readFileSync(path.resolve(__dirname, '../corpus/recovery-method.md'), 'utf8');
   const rto = answerOffline('What is the RTO for Sample Identity Directory?', { recoveryPlan, roadmap, corpus });
   assert.match(rto.answer, /4 hours/);
-  assert.match(rto.answer, /Not past performance/);
+  assert.match(rto.answer, /Capability demo./);
   assert.equal(rto.outboundCalls, 0);
   const unknown = answerOffline('What is the weather in Paris?', { recoveryPlan, roadmap, corpus });
   assert.match(unknown.answer, /local files do not contain an answer/);
@@ -108,7 +108,7 @@ Create `04-offline-plan-assistant/corpus/recovery-method.md`:
 ```markdown
 # Local recovery method
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 - Mission-essential functions use a demo RTO of 4 hours and a demo RPO of 1 hour.
 - Important functions use a demo RTO of 24 hours and a demo RPO of 4 hours.
@@ -313,7 +313,7 @@ Create `04-offline-plan-assistant/public/index.html`:
     <div id="answer" aria-live="polite"></div>
   </main>
   <footer>
-    <p>Capability demo. Not a production NCDIT or NCEM system. Not past performance.</p>
+    <p>Capability demo.</p>
     <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
   </footer>
   <script>
@@ -422,7 +422,7 @@ Create `docs/ncdit-41-900311-map.md`:
 ```markdown
 # NCDIT 41-900311 capability map
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 | Contract desire | Shown by | How to verify |
 |---|---|---|

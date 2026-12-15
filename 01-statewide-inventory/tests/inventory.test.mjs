@@ -16,7 +16,7 @@ test('accepts in-range processes and quarantines bad ranks, duplicates, and blan
   assert.equal(result.systems.length, 9);
   assert.equal(result.quarantined.length, 3);
   assert.equal(result.systems.length + result.quarantined.length, result.totalRows);
-  assert.equal(result.disclaimer, 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.');
+  assert.equal(result.disclaimer, 'Capability demo.');
 
   const ids = result.systems.map((s) => s.systemId).sort();
   assert.deepEqual(ids, [

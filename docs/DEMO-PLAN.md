@@ -1,6 +1,6 @@
 # Master Demo Specification (DEMO-PLAN.md)
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 ## Purpose
 This workspace demonstrates technical depth, security rigor, accessibility compliance, and domain understanding for two related North Carolina buys.
@@ -14,4 +14,4 @@ NCDIT RFP Lite 41-900311 is an assessment, not a software build. Demo 1 is the s
 2. **Real Public Data & County Coverage:** All 100 North Carolina counties (`FIPS 37001-37199`), FEMA NRI-aligned hazard profiles, and 986 real OpenFEMA disaster declarations.
 3. **Verifiable Quality:** Every demo includes automated tests (`xUnit`, `Vitest`, `node --test`), reproducible benchmark metrics (`05-hazard-mitigation-plan-tool/BENCHMARK-FINDINGS.md`), and zero unpinned high/critical package advisories.
 4. **Standards Alignment:** Built for **Section 508**, the **North Carolina Digital Accessibility and Usability Standard**, **WCAG 2.1 AA**, and **Acunetix / OWASP ZAP** zero Critical/High findings readiness.
-5. **Mandatory Disclaimer:** Every UI view, README, and exported Word plan carries `Capability demo. Not a production NCEM system. Not past performance.`
+5. **Mandatory Disclaimer:** Every UI view, README, and exported Word plan carries `Capability demo.`

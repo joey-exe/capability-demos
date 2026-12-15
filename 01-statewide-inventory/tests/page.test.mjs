@@ -26,6 +26,6 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /<th scope="col">/);
   assert.match(html, /\.skip-link:focus/);
-  assert.match(html, /Capability demo. Not a production NCDIT or NCEM system. Not past performance./);
+  assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

@@ -1,6 +1,6 @@
 # Demo 4: Recovery Roadmap and Offline Assistant
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 This demonstration shows Deliverable 3 of NCDIT RFP Lite 41-900311: each technical gap gets a closure action, a business-owner role, and a milestone. Questions are answered only from files on this machine. `npm run draft` still drafts a county hazard section for the NCEM Risk Management Tool Rewrite, with zero outbound network calls.
 

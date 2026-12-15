@@ -1,6 +1,6 @@
 # Legacy Migration Validation Report
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 > These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.
 
 - Total source rows: **8**

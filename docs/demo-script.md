@@ -1,11 +1,11 @@
 # Monday 3-Minute Walkthrough Script
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 This script walks Demo 5, Hazard Risk Explorer (Full Stack Demo). The NCDIT inventory, recovery sequence, and roadmap are Demos 1, 3, and 4. See `docs/ncdit-41-900311-map.md`.
 
 1. **0:00 - 0:30 | Sign-In & Disclaimer (`http://localhost:5173`)**
-   - Point out the footer disclaimer (`Capability demo. Not a production NCEM system. Not past performance.`) and Microsoft Entra ID SSO readiness (`msal-react` + `Microsoft.Identity.Web` 4.19.0).
+   - Point out the footer disclaimer (`Capability demo.`) and Microsoft Entra ID SSO readiness (`msal-react` + `Microsoft.Identity.Web` 4.19.0).
    - Sign in as **Analyst** (`Maya Lin`) or **Admin** (`David Vance`) to show role-based navigation.
 
 2. **0:30 - 1:15 | 100-County Risk Map, Accessible Table & County Profile**
