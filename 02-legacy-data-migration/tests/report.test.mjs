@@ -14,6 +14,6 @@ test('validation report states equality and both disclaimers', () => {
   );
   const report = writeMigrationReports(migrateLegacyExtract(csv));
   assert.match(report, /Plans plus actions plus quarantined equals source rows: \*\*true\*\*/);
-  assert.match(report, /Capability demo. Not a production NCEM system. Not past performance./);
+  assert.match(report, /Capability demo./);
   assert.match(report, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

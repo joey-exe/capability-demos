@@ -1,6 +1,6 @@
 # Demo 2: Legacy Data Migration
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 > These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.
 
 Sample of eight legacy rows. Normalizes hazard mitigation plans and mitigation actions into the fields Demo 5 already has on `CountyPlans` and `MitigationProjects`.

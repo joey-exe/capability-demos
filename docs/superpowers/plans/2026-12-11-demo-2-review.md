@@ -108,7 +108,7 @@ test('migration page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /\.skip-link:focus/);
   assert.match(html, /Plans plus actions plus quarantined equals source rows/);
   assert.match(html, /Not in this sample extract/);
-  assert.match(html, /Capability demo. Not a production NCEM system. Not past performance./);
+  assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });
 ```
@@ -190,7 +190,7 @@ test('validation report states equality and both disclaimers', () => {
   );
   const report = writeMigrationReports(migrateLegacyExtract(csv));
   assert.match(report, /Plans plus actions plus quarantined equals source rows: \*\*true\*\*/);
-  assert.match(report, /Capability demo. Not a production NCEM system. Not past performance./);
+  assert.match(report, /Capability demo./);
   assert.match(report, /not affiliated with or endorsed by NCDIT or NCEM/);
 });
 ```
@@ -263,7 +263,7 @@ export function writeMigrationReports(result) {
   const report = [
     '# Legacy Migration Validation Report',
     '',
-    '> Capability demo. Not a production NCEM system. Not past performance.',
+    '> Capability demo.',
     '> These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don\'t use NCDIT or NCEM systems or data.',
     '',
     `- Total source rows: **${result.totalRows}**`,
@@ -468,7 +468,7 @@ Use this page. The script loads `/api/report` on open and on the button. It sets
       </div>
     </main>
     <footer>
-      <p>Capability demo. Not a production NCEM system. Not past performance.</p>
+      <p>Capability demo.</p>
       <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
     </footer>
   </div>
@@ -491,7 +491,7 @@ Use this page. The script loads `/api/report` on open and on the button. It sets
           if (!res.ok) throw new Error('report');
           return res.json();
         });
-        status.textContent = 'Sample extract loaded. Capability demo. Not a production NCEM system. Not past performance.';
+        status.textContent = 'Sample extract loaded. Capability demo.';
         document.getElementById('counts').replaceChildren(
           count('Source rows', report.totalRows),
           count('Plans', report.plans.length),
@@ -565,7 +565,7 @@ Replace `02-legacy-data-migration/README.md` with:
 ```markdown
 # Demo 2: Legacy Data Migration
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 > These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.
 
 Sample of eight legacy rows. Normalizes hazard mitigation plans and mitigation actions into the fields Demo 5 already has on `CountyPlans` and `MitigationProjects`.

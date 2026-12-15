@@ -33,7 +33,7 @@ import assert from 'node:assert/strict';
 import { buildRecoveryPlan } from '../src/recovery.mjs';
 
 const inventory = {
-  disclaimer: 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.',
+  disclaimer: 'Capability demo.',
   totalRows: 9,
   entities: [],
   quarantined: [],
@@ -260,7 +260,7 @@ test('recovery page exposes the disclaimer, skip link, and a data table', () => 
   assert.match(html, /id="main-content"/);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /<th scope="col">/);
-  assert.match(html, /Capability demo. Not a production NCDIT or NCEM system. Not past performance./);
+  assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });
 ```
@@ -315,7 +315,7 @@ Create `03-security-accessibility-pipeline/public/index.html`:
     <ul id="gaps"></ul>
   </main>
   <footer>
-    <p>Capability demo. Not a production NCDIT or NCEM system. Not past performance.</p>
+    <p>Capability demo.</p>
     <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
   </footer>
   <script>
@@ -406,7 +406,7 @@ Set `03-security-accessibility-pipeline/package.json` `scripts` to:
 ```markdown
 # Demo 3: Recovery Sequence and Technical Gaps
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 This demonstration shows Deliverable 2 of NCDIT RFP Lite 41-900311 for the technical lane: dependency order, illustrative RTO/RPO tiers, restoration steps, and known weaknesses. The OWASP ZAP helper and the Demo 1 Section 508 checks remain in this folder.
 

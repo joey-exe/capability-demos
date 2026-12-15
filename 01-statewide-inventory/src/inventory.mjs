@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const demoRoot = path.resolve(__dirname, '..');
 
 export const DISCLAIMER =
-  'Capability demo. Not a production NCDIT or NCEM system. Not past performance.';
+  'Capability demo.';
 
 const CRITICALITY = new Set(['Mission-essential', 'Important', 'Deferrable']);
 const ENTITY_TYPES = new Set(['Agency', 'Board', 'Commission']);

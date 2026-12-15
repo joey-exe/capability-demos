@@ -7,7 +7,7 @@ test('drafts grounded offline plan section with zero network calls and valid DMA
   assert.equal(res.countyFips, '37021');
   assert.equal(res.countyName, 'Buncombe');
   assert.equal(res.sourceFile, 'corpus/buncombe-mountains.md');
-  assert.ok(res.draftText.includes('Capability demo. Not a production NCEM system. Not past performance.'));
+  assert.ok(res.draftText.includes('Capability demo.'));
   assert.ok(res.draftText.includes('NC-HMGP-2025-001'));
   assert.equal(res.dmaChecklist.every((c) => c.complete), true);
 });

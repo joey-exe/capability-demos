@@ -1,6 +1,6 @@
 # Acunetix & OWASP ZAP Penetration-Test Readiness
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 This document maps Demo 5's security controls to common **Acunetix** and **OWASP ZAP** Critical/High finding categories:
 

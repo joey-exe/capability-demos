@@ -50,7 +50,7 @@ public sealed class WordExportService : IWordExportService
         AppendParagraph(sb, $"{county.Name} County Hazard Mitigation Plan", "Title");
         AppendParagraph(sb, plan.PlanTitle, "Subtitle");
         AppendParagraph(sb,
-            $"Capability demo. Not a production NCEM system. Not past performance. Generated {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC for {requestedBy}.",
+            $"Capability demo. Generated {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC for {requestedBy}.",
             "Caption");
 
         AppendParagraph(sb, "1. Plan Governance & Adoption Metadata", "Heading1");

@@ -163,7 +163,7 @@ export function buildStatewidePdf(
   report.text('NORTH CAROLINA HAZARD RISK EXPLORER', 14, true, NAVY);
   report.text('Statewide 100-County FEMA Risk Index and Mitigation Summary', 10, false, SLATE);
   report.text(`Generated: ${generatedAtUtc}    Prepared for: ${requestedBy}`, 8, false, SLATE);
-  report.paragraph('Capability demo. Not a production NCEM system. Not past performance.');
+  report.paragraph('Capability demo.');
   report.gap(6);
   report.text(
     `Counties ${counties.length} / 100    Very high risk ${veryHigh}    Avg score ${average.toFixed(1)}    Population ${totalPopulation.toLocaleString('en-US')}`,
@@ -241,7 +241,7 @@ export function buildCountyPdf(county: CountyDetail, requestedBy: string, genera
   report.text(`${county.name.toUpperCase()} COUNTY, NORTH CAROLINA`, 14, true, NAVY);
   report.text(`FIPS ${county.fips}  ${county.region} Region  Hazard and Disaster Profile`, 10, false, SLATE);
   report.text(`Generated: ${generatedAtUtc}    Prepared for: ${requestedBy}`, 8, false, SLATE);
-  report.paragraph('Capability demo. Not a production NCEM system. Not past performance.');
+  report.paragraph('Capability demo.');
   report.gap(6);
   report.text(`FEMA risk score ${county.riskScore.toFixed(1)} / 100 (${county.riskRating})`, 10, true);
   report.text(

@@ -18,7 +18,7 @@ Leave these results in place:
 - Demo 2: 2 plans, 2 actions, 4 quarantined, formula title prefixed with a quote. `parseCsv`, `sanitizeText`, and `migrateLegacyExtract` stay unchanged.
 - Demo 3: order `SYS-DIR`, `SYS-ALERT`, `SYS-FORM`, `SYS-GHOST`, `SYS-LIC`, `SYS-PAY`. Parked: `SYS-CYCLE-A`, `SYS-CYCLE-B`, `SYS-SHELTER`. Gaps: Windows Server 2008, blank vendor, Windows Server 2012. `npm run audit:static` still checks `05-hazard-mitigation-plan-tool/src/Web/src`.
 - Demo 4: each technical gap has an owner and a milestone. The Paris question is refused. `roadmap.mjs` and `server.mjs` contain no `fetch(`, `https.request`, `net.connect`, `node:dns`, or `node:https`.
-- Demo 5 disclaimer stays this exact sentence in `App.tsx` and `SignInScreen.tsx`: `Capability demo. Not a production NCEM system. Not past performance.`
+- Demo 5 disclaimer stays this exact sentence in `App.tsx` and `SignInScreen.tsx`: `Capability demo.`
 
 Out of scope: a live Entra tenant, a Windows Server 2022 machine, an Acunetix scan, invented staff emails, and inserting incomplete rows into SQL Server.
 

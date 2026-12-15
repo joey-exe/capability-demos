@@ -136,7 +136,7 @@ function hubPage() {
       </ul>
     </main>
     <footer>
-      <p>Capability demo. Not a production NCDIT or NCEM system. Not past performance.</p>
+      <p>Capability demo.</p>
       <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
     </footer>
   </div>

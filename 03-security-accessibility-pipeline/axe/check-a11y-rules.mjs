@@ -40,8 +40,8 @@ export function runStaticAccessibilityChecks() {
     {
       name: 'Required disclaimer displayed on both Sign-In and App footer',
       pass:
-        appTsx.includes('Capability demo. Not a production NCEM system. Not past performance.') &&
-        signInTsx.includes('Capability demo. Not a production NCEM system. Not past performance.')
+        appTsx.includes('Capability demo.') &&
+        signInTsx.includes('Capability demo.')
     }
   ];
 

@@ -1,6 +1,6 @@
 # Capability Demos
 
-> **Capability demo. Not a production NCDIT or NCEM system. Not past performance.**
+> **Capability demo.**
 
 Mycelium Research Lab, Hampton, GA, built these working demonstrations for two related North Carolina buys. They use sample or public data only.
 
@@ -52,4 +52,4 @@ See each demo README for the exact commands. Contract maps: [NCDIT](docs/ncdit-4
 
 These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.
 
-*Capability demo. Not a production NCDIT or NCEM system. Not past performance.*
+*Capability demo.*

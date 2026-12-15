@@ -6,7 +6,7 @@ import { createInventoryServer } from '../src/server.mjs';
 test('serves the inventory page and JSON report on localhost', async () => {
   const server = createInventoryServer({
     loadReport: () => ({
-      disclaimer: 'Capability demo. Not a production NCDIT or NCEM system. Not past performance.',
+      disclaimer: 'Capability demo.',
       totalRows: 1,
       entities: [],
       systems: [],
@@ -21,7 +21,7 @@ test('serves the inventory page and JSON report on localhost', async () => {
   const html = await page.text();
   assert.equal(page.status, 200);
   assert.match(html, /Statewide prioritized inventory/);
-  assert.match(html, /Not a production NCDIT or NCEM system/);
+  assert.match(html, /Capability demo./);
   assert.match(html, /href="#main-content"/);
   assert.match(html, /id="main-content"/);
 

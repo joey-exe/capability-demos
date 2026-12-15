@@ -1,6 +1,6 @@
 # RFI Requirements Map
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 | RFI Requirement | Proven By | Verification / Evidence |
 |---|---|---|

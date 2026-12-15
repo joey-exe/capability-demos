@@ -55,7 +55,7 @@ export function buildCountyPlanDocx(
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
 ${paragraph(`${plan.countyName} County Hazard Mitigation Plan`, 'Title')}
 ${paragraph(plan.planTitle, 'Subtitle')}
-${paragraph(`Capability demo. Not a production NCEM system. Not past performance. Generated ${generatedAtUtc} for ${requestedBy}.`, 'Caption')}
+${paragraph(`Capability demo. Generated ${generatedAtUtc} for ${requestedBy}.`, 'Caption')}
 ${paragraph('1. Plan Governance and Adoption Metadata', 'Heading1')}
 ${table(
   ['Field', 'Value'],

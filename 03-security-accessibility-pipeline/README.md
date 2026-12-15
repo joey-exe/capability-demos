@@ -1,6 +1,6 @@
 # Demo 3: Recovery Sequence and Technical Gaps
 
-> Capability demo. Not a production NCDIT or NCEM system. Not past performance.
+> Capability demo.
 
 This demonstration shows Deliverable 2 of NCDIT RFP Lite 41-900311 for the technical lane: dependency order, illustrative RTO/RPO tiers, restoration steps, and known weaknesses. The OWASP ZAP helper and the Demo 5 Section 508 checks remain in this folder.
 

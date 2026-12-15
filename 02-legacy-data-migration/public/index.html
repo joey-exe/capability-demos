@@ -115,7 +115,7 @@
       </div>
     </main>
     <footer>
-      <p>Capability demo. Not a production NCEM system. Not past performance.</p>
+      <p>Capability demo.</p>
       <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
     </footer>
   </div>
@@ -148,7 +148,7 @@
       const status = document.getElementById('status');
       try {
         const report = await loadJson('/api/report', 'data/report.json');
-        status.textContent = 'Sample extract loaded. Capability demo. Not a production NCEM system. Not past performance.';
+        status.textContent = 'Sample extract loaded. Capability demo.';
         document.getElementById('counts').replaceChildren(
           count('Source rows', report.totalRows),
           count('Plans', report.plans.length),

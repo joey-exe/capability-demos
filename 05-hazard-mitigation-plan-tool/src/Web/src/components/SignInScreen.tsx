@@ -101,7 +101,7 @@ export function SignInScreen() {
         )}
 
         <footer className="signin-footer">
-          <strong>Capability demo. Not a production NCEM system. Not past performance.</strong>
+          <strong>Capability demo.</strong>
         </footer>
       </main>
     </div>

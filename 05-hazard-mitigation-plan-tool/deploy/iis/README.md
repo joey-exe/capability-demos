@@ -1,6 +1,6 @@
 # Windows Server 2022 & IIS On-Premises Deployment Guide
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 ## Prerequisites
 1. Windows Server 2022 with IIS (`Web-Server`) and URL Rewrite module installed.

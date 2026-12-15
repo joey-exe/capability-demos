@@ -1,5 +1,5 @@
 {
-  "disclaimer": "Capability demo. Not a production NCDIT or NCEM system. Not past performance.",
+  "disclaimer": "Capability demo.",
   "methodology": "Demo recovery tiers are illustrative. They are not an approved business impact analysis.",
   "sequence": [
     { "systemId": "SYS-DIR", "systemName": "Sample Identity Directory", "tier": 1, "rtoHours": 4, "order": 1 },

@@ -515,7 +515,7 @@ export function App() {
 
       <footer className="app-footer">
         <p className="mb-0">
-          <strong>Capability demo. Not a production NCEM system. Not past performance.</strong>{' '}
+          <strong>Capability demo.</strong>{' '}
           <span className="muted">
             Built for Section 508, the NC Digital Accessibility and Usability Standard, and WCAG 2.1 AA.
           </span>

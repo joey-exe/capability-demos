@@ -1,6 +1,6 @@
 # Draft Accessibility Conformance Report (VPAT 2.5 - Section 508 / NC Digital Accessibility Standard)
 
-> Capability demo. Not a production NCEM system. Not past performance.
+> Capability demo.
 
 - **Product:** Hazard Risk Explorer (Full Stack Demo)
 - **Standards Evaluated:** Revised Section 508, North Carolina Digital Accessibility and Usability Standard, WCAG 2.1 Level A and Level AA

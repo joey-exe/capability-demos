@@ -1,5 +1,5 @@
 {
-  "disclaimer": "Capability demo. Not a production NCDIT or NCEM system. Not past performance.",
+  "disclaimer": "Capability demo.",
   "methodology": "Demo recovery tiers are illustrative: Mission-essential RTO 4 hours and RPO 1 hour, Important RTO 24 hours and RPO 4 hours, Deferrable RTO 72 hours and RPO 24 hours. They are not an approved business impact analysis.",
   "sequence": [
     {
