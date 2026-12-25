@@ -1,34 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="daylight">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statewide prioritized inventory</title>
-  <style>
-    :root { color-scheme: light; }
-    body { font-family: Georgia, serif; margin: 0; line-height: 1.4; background: #f4f1ea; color: #111; }
-    .wrap { max-width: 72rem; margin: 1.5rem; }
-    h1 { margin: 0.2rem 0 0.6rem; }
-    .skip-link { position: absolute; left: -999px; }
-    .skip-link:focus { left: 1rem; top: 1rem; background: #fff; color: #111; outline: 2px solid #111; padding: 0.4rem; }
-    .summary { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .summary p { background: #fff; border: 1px solid #1d3b2d; padding: 0.6rem 0.9rem; margin: 0; }
-    .summary strong { display: block; font-size: 1.4rem; }
-    button { margin: 1rem 0; background: #fff; color: #111; border: 1px solid #1d3b2d; padding: 0.45rem 0.85rem; font: inherit; cursor: pointer; }
-    button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
-    .table-wrap { overflow: auto; }
-    table { border-collapse: collapse; width: 100%; background: #fff; }
-    th, td { border: 1px solid #2f2f2f; padding: 0.4rem; text-align: left; }
-    th { background: #1d3b2d; color: #fff; }
-    .criticality-mission-essential { background: #c8d6c4; color: #111; }
-    .criticality-important { background: #e4d2b4; color: #111; }
-    .criticality-deferrable { background: #ece8e2; color: #111; }
-    footer { margin-top: 2rem; }
-  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mycelium-b3a-theme');
+        if (t !== 'command-dark') t = 'daylight';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t === 'command-dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'daylight');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="b3a/b3a.css">
 </head>
-<body>
+<body class="report-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="command-bar">
+    <div class="command-bar-brand">
+      <span class="micro-label">MYC / NCDIT · DEMO-01</span>
+      <strong>Statewide prioritized inventory</strong>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Color theme">
+      <span class="micro-label">Theme</span>
+      <button type="button" class="theme-opt" data-theme-set="daylight" aria-pressed="true">Daylight Technical</button>
+      <button type="button" class="theme-opt" data-theme-set="command-dark" aria-pressed="false">Command Dark</button>
+    </div>
+  </header>
+  <p id="theme-status" class="sr-only" aria-live="polite">Theme: Daylight Technical</p>
   <div class="wrap">
     <header>
+      <p class="sim-banner">Simulated data. Not live agency data.</p>
       <p>Sample of three entities. Capability demo for Deliverable 1.</p>
       <h1>Statewide prioritized inventory</h1>
     </header>
@@ -96,6 +102,7 @@
       <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
     </footer>
   </div>
+  <script src="b3a/theme.js"></script>
   <script>
     function cell(row, text, className) {
       const td = document.createElement('td');

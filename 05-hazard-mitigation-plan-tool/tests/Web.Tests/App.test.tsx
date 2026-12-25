@@ -298,6 +298,14 @@ describe('Hazard Risk Explorer (Full Stack Demo) frontend', () => {
     });
 
     expect(screen.getByRole('button', { name: /Sign in with Microsoft/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Daylight Technical/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Command Dark/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Command Dark/i }));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('command-dark');
+    expect(window.localStorage.getItem('mycelium-b3a-theme')).toBe('command-dark');
+    fireEvent.click(screen.getByRole('button', { name: /Daylight Technical/i }));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('daylight');
+    expect(window.localStorage.getItem('mycelium-b3a-theme')).toBe('daylight');
     expect(screen.getByText(/Development personas stand in for Microsoft Entra ID on this machine\./i)).toBeInTheDocument();
     expect(screen.getByText(/Capability demo\./i)).toBeInTheDocument();
     expect(screen.getByText(/Jordan Avery/i)).toBeInTheDocument();

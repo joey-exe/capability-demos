@@ -189,8 +189,8 @@ export function NorthCarolinaMap({
                 const isSelected = selectedFips === feat.fips;
                 const isHovered = hoveredFips === feat.fips;
 
-                const fill = isFilteredOut ? '#CBD5E1' : tier.fill;
-                const stroke = isSelected ? '#0B2545' : isHovered ? '#102A43' : '#FFFFFF';
+                const fill = isFilteredOut ? 'var(--map-muted)' : tier.fill;
+                const stroke = isSelected ? 'var(--purple)' : isHovered ? 'var(--ink)' : 'var(--canvas)';
                 const strokeWidth = isSelected ? 2.4 : isHovered ? 1.6 : 0.75;
 
                 return (
@@ -235,8 +235,8 @@ export function NorthCarolinaMap({
                     cx={feat.center[0]}
                     cy={feat.center[1]}
                     r={3.2}
-                    fill="#FFFFFF"
-                    stroke="#0B2545"
+                    fill="var(--panel)"
+                    stroke="var(--purple)"
                     strokeWidth={1.3}
                     pointerEvents="none"
                   />

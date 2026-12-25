@@ -12,7 +12,8 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
-  '.geojson': 'application/geo+json'
+  '.geojson': 'application/geo+json',
+  '.woff2': 'font/woff2'
 };
 
 const server = http.createServer((req, res) => {

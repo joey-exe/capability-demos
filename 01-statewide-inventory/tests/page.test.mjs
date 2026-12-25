@@ -8,6 +8,10 @@ const html = fs.readFileSync(
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/index.html'),
   'utf8'
 );
+const css = fs.readFileSync(
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../shared/b3a/b3a.css'),
+  'utf8'
+);
 
 test('inventory page shows the proof, both disclaimers, and loads on open', () => {
   assert.match(html, /Sample of three entities/);
@@ -15,9 +19,7 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /id="quarantine"/);
   assert.match(html, /Quarantined source rows/);
   assert.match(html, /Entity type/);
-  assert.match(html, /criticality-mission-essential/);
-  assert.match(html, /criticality-important/);
-  assert.match(html, /criticality-deferrable/);
+  assert.match(html, /'criticality-' \+ process.criticality.toLowerCase\(\)/);
   assert.match(html, /The sample inventory did not load/);
   assert.match(html, /data\/report\.json/);
   assert.match(html, /document.addEventListener\('DOMContentLoaded'/);
@@ -25,7 +27,13 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /id="main-content"/);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /<th scope="col">/);
-  assert.match(html, /\.skip-link:focus/);
+  assert.match(html, /data-theme-set="daylight"/);
+  assert.match(html, /data-theme-set="command-dark"/);
+  assert.match(html, /mycelium-b3a-theme/);
+  assert.match(html, /b3a\/b3a\.css/);
+  assert.match(css, /\.criticality-mission-essential/);
+  assert.match(css, /\.criticality-important/);
+  assert.match(css, /\.criticality-deferrable/);
   assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

@@ -34,6 +34,7 @@ import { AdminRoleView } from './components/AdminRoleView';
 import { CountyComparisonView } from './components/CountyComparisonView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { CountyPlanView } from './components/CountyPlanView';
+import { ThemeToggle } from './components/ThemeToggle';
 
 type NavTab = 'explorer' | 'plan' | 'compare' | 'analytics' | 'projects' | 'audit' | 'admin';
 
@@ -119,6 +120,13 @@ export function App() {
   if (isLoading && !user) {
     return (
       <div className="signin-shell">
+        <header className="command-bar">
+          <div className="command-bar-brand">
+            <span className="micro-label">MYC / NCEM · DEMO-05</span>
+            <strong>Hazard Risk Explorer (Full Stack Demo)</strong>
+          </div>
+          <ThemeToggle />
+        </header>
         <p className="loading-msg" role="status">Initializing Hazard Risk Explorer (Full Stack Demo)…</p>
       </div>
     );
@@ -237,6 +245,7 @@ export function App() {
         </nav>
 
         <div className="topbar-user">
+          <ThemeToggle />
           {devAuthEnabled && devPersonas.length > 0 && (
             <label className="persona-switcher" title="Switch development RBAC persona">
               <Users size={14} aria-hidden="true" />

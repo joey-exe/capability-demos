@@ -1,5 +1,6 @@
 import { Shield, Lock, UserCheck, AlertCircle } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
+import { ThemeToggle } from './ThemeToggle';
 
 export function SignInScreen() {
   const {
@@ -14,6 +15,13 @@ export function SignInScreen() {
 
   return (
     <div className="signin-shell">
+      <header className="command-bar">
+        <div className="command-bar-brand">
+          <span className="micro-label">MYC / NCEM · DEMO-05</span>
+          <strong>Hazard Risk Explorer (Full Stack Demo)</strong>
+        </div>
+        <ThemeToggle />
+      </header>
       <main className="signin-card" aria-labelledby="signin-title">
         <div className="signin-brand">
           <div className="brand-crest" aria-hidden="true">

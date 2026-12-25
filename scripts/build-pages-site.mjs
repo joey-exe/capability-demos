@@ -21,11 +21,16 @@ function writeFile(relativePath, contents) {
   fs.writeFileSync(full, contents);
 }
 
+function copyB3a(dest) {
+  fs.cpSync(path.join(root, 'shared/b3a'), dest, { recursive: true });
+}
+
 function copyPage(demoDir, folder) {
   fs.copyFileSync(
     path.join(root, demoDir, 'public/index.html'),
     path.join(site, folder, 'index.html')
   );
+  copyB3a(path.join(site, folder, 'b3a'));
 }
 
 fs.rmSync(site, { recursive: true, force: true });
@@ -72,6 +77,7 @@ fs.mkdirSync(path.join(site, '04'), { recursive: true });
 copyPage('04-offline-plan-assistant', '04');
 
 writeFile('index.html', hubPage());
+copyB3a(path.join(site, 'b3a'));
 writeFile('.nojekyll', '');
 
 fs.mkdirSync(path.dirname(bundlePath), { recursive: true });
@@ -102,37 +108,52 @@ console.log('Static site written to site/');
 
 function hubPage() {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="daylight">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Capability demos</title>
-  <style>
-    :root { color-scheme: light; }
-    body { font-family: Georgia, serif; margin: 0; line-height: 1.4; background: #f4f1ea; color: #111; }
-    .wrap { max-width: 72rem; margin: 1.5rem; }
-    h1 { margin: 0.2rem 0 0.6rem; }
-    .skip-link { position: absolute; left: -999px; }
-    .skip-link:focus { left: 1rem; top: 1rem; background: #fff; color: #111; outline: 2px solid #111; padding: 0.4rem; }
-    ul { padding-left: 1.2rem; }
-    li { margin: 0.7rem 0; }
-    a { color: #1d3b2d; }
-    footer { margin-top: 2rem; }
-  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mycelium-b3a-theme');
+        if (t !== 'command-dark') t = 'daylight';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t === 'command-dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'daylight');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="b3a/b3a.css">
 </head>
-<body>
+<body class="report-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="command-bar">
+    <div class="command-bar-brand">
+      <span class="micro-label">MYC / NCDIT · NCEM</span>
+      <strong>Capability demos</strong>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Color theme">
+      <span class="micro-label">Theme</span>
+      <button type="button" class="theme-opt" data-theme-set="daylight" aria-pressed="true">Daylight Technical</button>
+      <button type="button" class="theme-opt" data-theme-set="command-dark" aria-pressed="false">Command Dark</button>
+    </div>
+  </header>
+  <p id="theme-status" class="sr-only" aria-live="polite">Theme: Daylight Technical</p>
   <div class="wrap">
     <header>
+      <p class="sim-banner">Simulated data. Not live agency data.</p>
       <p>Sample and public data. These pages run from files in the browser.</p>
       <h1>Capability demos</h1>
     </header>
     <main id="main-content">
-      <ul>
-        <li><a href="01/index.html">Demo 1: Statewide prioritized inventory</a></li>
-        <li><a href="02/index.html">Demo 2: Legacy data migration</a></li>
-        <li><a href="03/index.html">Demo 3: Recovery sequence and technical gaps</a></li>
-        <li><a href="04/index.html">Demo 4: Recovery roadmap and local questions</a></li>
-        <li><a href="05/index.html">Demo 5: Hazard Risk Explorer (Full Stack Demo)</a>. This copy reads the public county seed. Word and PDF reports download in the browser. SQL Server, Entra ID, and edits run on the local stack.</li>
+      <ul class="hub-list">
+        <li><a href="01/index.html">Demo 1: Statewide prioritized inventory</a><p>Prioritized critical processes and supporting systems.</p></li>
+        <li><a href="02/index.html">Demo 2: Legacy data migration</a><p>Normalizes county plan and mitigation-action rows.</p></li>
+        <li><a href="03/index.html">Demo 3: Recovery sequence and technical gaps</a><p>Cycle-free recovery order and gap flags.</p></li>
+        <li><a href="04/index.html">Demo 4: Recovery roadmap and local questions</a><p>Gap closure actions and air-gapped Q&amp;A.</p></li>
+        <li><a href="05/index.html">Demo 5: Hazard Risk Explorer (Full Stack Demo)</a><p>This copy reads the public county seed. Word and PDF reports download in the browser. SQL Server, Entra ID, and edits run on the local stack.</p></li>
       </ul>
     </main>
     <footer>
@@ -140,6 +161,7 @@ function hubPage() {
       <p>These are independent capability demonstrations. They are not affiliated with or endorsed by NCDIT or NCEM, and they don't use NCDIT or NCEM systems or data.</p>
     </footer>
   </div>
+  <script src="b3a/theme.js"></script>
 </body>
 </html>
 `;
