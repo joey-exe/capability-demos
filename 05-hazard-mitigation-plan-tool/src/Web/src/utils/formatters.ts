@@ -37,8 +37,8 @@ export function getRiskTier(score: number): RiskTierStyle {
     return {
       label: 'Very High',
       fill: 'var(--risk-vh-fill)',
-      badgeBg: 'var(--orange-well)',
-      badgeText: 'var(--orange)',
+      badgeBg: 'var(--orange)',
+      badgeText: 'var(--on-orange)',
       border: 'var(--orange)'
     };
   }

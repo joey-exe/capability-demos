@@ -8,20 +8,88 @@
   --bs-border-radius-lg: 2px;
   --bs-primary: var(--purple);
   --bs-link-color: var(--purple);
+  --bs-body-font-family: var(--font-sans);
+  --bs-font-sans-serif: var(--font-sans);
+  --bs-font-monospace: var(--font-mono);
+  --bs-btn-font-family: var(--font-sans);
 }
 
 body {
   margin: 0;
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   background: var(--canvas);
   color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+button,
+input,
+select,
+textarea,
+option,
+optgroup,
+.btn,
+.form-select,
+.form-control {
+  font-family: var(--font-sans);
+}
+
+select,
+option,
+optgroup,
+.form-select,
+.form-select option {
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+option:checked,
+option:hover,
+.form-select option:checked {
+  background-color: var(--purple);
+  color: var(--on-purple);
+}
+
+svg,
+svg text,
+svg tspan {
+  font-family: var(--font-sans);
 }
 
 :focus-visible {
   outline: 2px solid var(--purple);
   outline-offset: 2px;
+}
+
+.topbar :focus-visible {
+  outline-color: var(--on-purple);
+}
+
+.topbar .nav-btn.active:focus-visible,
+.topbar .theme-opt.is-active:focus-visible,
+.topbar .theme-opt[aria-pressed='true']:focus-visible {
+  outline-offset: 3px;
+}
+
+.badge.text-bg-success {
+  background: var(--green-well) !important;
+  color: var(--green) !important;
+  border: 1px solid var(--green);
+}
+
+.badge.text-bg-warning,
+.badge.text-bg-warning.text-dark {
+  background: var(--orange-well) !important;
+  color: var(--orange) !important;
+  border: 1px solid var(--orange);
+}
+
+.badge.text-bg-secondary {
+  background: var(--panel-alt) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border-strong);
 }
 
 .skip-link {
@@ -82,7 +150,7 @@ body {
 
 .eyebrow {
   margin: 0;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -176,7 +244,7 @@ body {
 .persona-email {
   font-size: 0.8rem;
   color: var(--ink-muted);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -222,7 +290,7 @@ body {
 
 .topbar-eyebrow {
   display: block;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--on-purple);
   opacity: 0.85;
@@ -268,6 +336,7 @@ body {
 .nav-btn.active {
   background: var(--on-purple);
   color: var(--purple);
+  border-color: var(--on-purple);
 }
 
 .topbar-user {
@@ -314,16 +383,23 @@ body {
 }
 
 .persona-switcher select {
-  background: transparent;
+  background: color-mix(in srgb, var(--on-purple) 10%, transparent);
   color: var(--on-purple);
-  border: none;
+  border: 1px solid color-mix(in srgb, var(--on-purple) 40%, transparent);
   font-size: 0.8rem;
   max-width: 190px;
+  color-scheme: inherit;
 }
 
-.persona-switcher select option {
+.persona-switcher select option,
+.persona-switcher select optgroup {
   color: var(--ink);
   background: var(--panel);
+}
+
+.persona-switcher select option:checked {
+  background: var(--purple);
+  color: var(--on-purple);
 }
 
 .user-badge {
@@ -338,7 +414,7 @@ body {
 }
 
 .role-pill {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -415,7 +491,7 @@ body {
 }
 
 .kpi-label {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
   color: var(--ink-muted);
@@ -424,7 +500,7 @@ body {
 }
 
 .kpi-value {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 1.4rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -494,6 +570,19 @@ body {
   color: var(--ink-muted);
 }
 
+.compare-select {
+  border-width: 2px;
+  border-color: var(--purple);
+}
+
+.filter-bar .filter-field:nth-of-type(2) .compare-select {
+  border-color: var(--orange);
+}
+
+.filter-bar .filter-field:nth-of-type(3) .compare-select {
+  border-color: var(--green);
+}
+
 input[type='text'],
 input[type='search'],
 input[type='email'],
@@ -534,9 +623,20 @@ textarea {
   cursor: pointer;
 }
 
+.toggle-btn:hover {
+  background: var(--purple-well);
+  color: var(--purple);
+}
+
 .toggle-btn.active {
   background: var(--purple);
   color: var(--on-purple);
+}
+
+.toggle-btn.active:hover {
+  background: var(--purple);
+  color: var(--on-purple);
+  filter: brightness(1.06);
 }
 
 .explorer-single {
@@ -607,10 +707,21 @@ textarea {
 }
 
 .swatch {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   border-radius: var(--radius);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--map-stroke);
+  box-shadow: inset 0 0 0 1px var(--panel);
+}
+
+.swatch.swatch-vh {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--risk-vh-fill),
+    var(--risk-vh-fill) 3px,
+    var(--panel) 3px,
+    var(--panel) 5px
+  );
 }
 
 .zoom-controls {
@@ -636,13 +747,35 @@ textarea {
 
 .county-path {
   cursor: pointer;
+  stroke: var(--map-stroke);
+  stroke-width: 0.9;
+  paint-order: stroke fill;
   transition: fill-opacity 0.12s ease, stroke-width 0.12s ease;
 }
 
+.county-path:hover,
 .county-path:focus {
   outline: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.county-path.selected,
+.county-path[aria-pressed='true'] {
   stroke: var(--purple);
-  stroke-width: 2.8;
+  stroke-width: 3;
+  fill-opacity: 1;
+}
+
+.county-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+  stroke: var(--canvas);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  pointer-events: none;
 }
 
 .map-tooltip {
@@ -651,7 +784,7 @@ textarea {
   left: 12px;
   background: var(--panel);
   color: var(--ink);
-  border: 1px solid var(--border-strong);
+  border: 2px solid var(--purple);
   padding: 10px 12px;
   border-radius: var(--radius);
   font-size: 0.82rem;
@@ -668,7 +801,7 @@ textarea {
 
 .tooltip-fips {
   color: var(--ink-muted);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -766,7 +899,14 @@ textarea {
   cursor: pointer;
 }
 
-.tab-btn.active {
+.tab-btn:hover {
+  background: var(--purple-well);
+  color: var(--purple);
+  border-color: var(--purple);
+}
+
+.tab-btn.active,
+.tab-btn[aria-selected='true'] {
   background: var(--purple);
   color: var(--on-purple);
   border-color: var(--purple);
@@ -897,12 +1037,21 @@ textarea {
   background: var(--panel-alt);
 }
 
-.data-table tbody tr:hover {
+.data-table tbody tr:hover,
+.data-table tbody tr:focus-within {
   background: var(--purple-well);
 }
 
-.selected-row {
+.selected-row,
+.data-table tbody tr.selected-row,
+.data-table tbody tr[aria-selected='true'] {
   background: var(--purple-well) !important;
+  box-shadow: inset 3px 0 0 var(--purple);
+}
+
+.selected-row td:first-child,
+.data-table tbody tr[aria-selected='true'] td:first-child {
+  font-weight: 600;
 }
 
 .th-sort-btn {
@@ -997,7 +1146,7 @@ textarea {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius);
-  border: 1px solid transparent;
+  border: 1px solid currentColor;
   white-space: nowrap;
 }
 
@@ -1009,7 +1158,7 @@ textarea {
   border-radius: var(--radius);
   background: var(--purple-well);
   color: var(--purple);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1021,11 +1170,27 @@ textarea {
   border-radius: var(--radius);
   background: var(--panel-alt);
   color: var(--ink);
+  border: 1px solid var(--border-strong);
 }
 
-.status-chip.active {
+.status-chip.active,
+.status-chip.status-approved {
   background: var(--green-well);
   color: var(--green);
+  border-color: var(--green);
+}
+
+.status-chip.status-under-review {
+  background: var(--orange-well);
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.status-chip.status-draft,
+.status-chip.status-proposed {
+  background: var(--panel-alt);
+  color: var(--ink);
+  border-color: var(--border-strong);
 }
 
 .alert-banner {
@@ -1064,7 +1229,7 @@ textarea {
 }
 
 .mono {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1299,9 +1464,17 @@ textarea {
   font-family: inherit;
 }
 
-.chart-bar-btn:hover {
+.chart-bar-btn:hover,
+.chart-bar-btn:focus-visible {
   background: var(--panel);
   border-color: var(--purple);
+}
+
+.chart-bar-btn.is-selected,
+.chart-bar-btn[aria-pressed='true'] {
+  background: var(--purple-well);
+  border-color: var(--purple);
+  box-shadow: inset 3px 0 0 var(--purple);
 }
 
 .chart-static-row {
@@ -1365,7 +1538,7 @@ textarea {
 .timeline-year {
   font-size: 0.72rem;
   color: var(--ink-muted);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1393,7 +1566,7 @@ textarea {
 }
 
 kbd {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78em;
   border: 1px solid var(--border-strong);
   padding: 0 4px;

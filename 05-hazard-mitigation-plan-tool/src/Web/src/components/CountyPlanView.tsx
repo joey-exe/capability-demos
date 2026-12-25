@@ -141,9 +141,9 @@ export function CountyPlanView({
   };
 
   const statusBadgeClass = (st: string) => {
-    if (st === 'Approved') return 'badge text-bg-success';
-    if (st === 'Under Review') return 'badge text-bg-warning text-dark';
-    return 'badge text-bg-secondary';
+    if (st === 'Approved') return 'status-chip status-approved';
+    if (st === 'Under Review') return 'status-chip status-under-review';
+    return 'status-chip status-draft';
   };
 
   const approvedCount = plans.filter((p) => p.status === 'Approved').length;

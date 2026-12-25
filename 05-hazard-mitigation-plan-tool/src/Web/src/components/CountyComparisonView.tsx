@@ -79,7 +79,7 @@ export function CountyComparisonView({
       <div className="filter-bar">
         <label className="filter-field">
           <span>County A (Purple)</span>
-          <select value={fipsA} onChange={(e) => setFipsA(e.target.value)}>
+          <select className="compare-select" value={fipsA} onChange={(e) => setFipsA(e.target.value)}>
             {counties.map((c) => (
               <option key={c.fips} value={c.fips}>
                 {c.name} ({c.region}) - {c.riskScore.toFixed(1)}
@@ -90,7 +90,7 @@ export function CountyComparisonView({
 
         <label className="filter-field">
           <span>County B (Orange)</span>
-          <select value={fipsB} onChange={(e) => setFipsB(e.target.value)}>
+          <select className="compare-select" value={fipsB} onChange={(e) => setFipsB(e.target.value)}>
             {counties.map((c) => (
               <option key={c.fips} value={c.fips}>
                 {c.name} ({c.region}) - {c.riskScore.toFixed(1)}
@@ -101,7 +101,7 @@ export function CountyComparisonView({
 
         <label className="filter-field">
           <span>County C (Nominal Green - Optional)</span>
-          <select value={fipsC} onChange={(e) => setFipsC(e.target.value)}>
+          <select className="compare-select" value={fipsC} onChange={(e) => setFipsC(e.target.value)}>
             <option value="">None (Compare 2 Counties)</option>
             {counties.map((c) => (
               <option key={c.fips} value={c.fips}>

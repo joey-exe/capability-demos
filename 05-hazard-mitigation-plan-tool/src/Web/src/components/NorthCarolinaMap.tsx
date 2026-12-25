@@ -127,7 +127,11 @@ export function NorthCarolinaMap({
           <div className="legend-swatches">
             {RISK_LEGEND_TIERS.map((tier) => (
               <span key={tier.label} className="legend-item">
-                <span className="swatch" style={{ backgroundColor: tier.color }} aria-hidden="true" />
+                <span
+                  className={tier.label === 'Very High' ? 'swatch swatch-vh' : 'swatch'}
+                  style={tier.label === 'Very High' ? undefined : { backgroundColor: tier.color }}
+                  aria-hidden="true"
+                />
                 <span>
                   {tier.label} ({tier.range})
                 </span>
@@ -180,8 +184,17 @@ export function NorthCarolinaMap({
             aria-label="Interactive choropleth map of all 100 North Carolina counties colored by FEMA hazard risk score. Use Tab to focus counties and Enter to open details."
             style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
           >
+            <defs>
+              <pattern id="risk-vh-hatch" patternUnits="userSpaceOnUse" width="7" height="7">
+                <rect width="7" height="7" fill="var(--risk-vh-fill)" />
+                <path d="M0 7 L7 0" stroke="var(--panel)" strokeWidth="1.35" />
+              </pattern>
+            </defs>
             <g>
-              {projectedFeatures.map((feat) => {
+              {projectedFeatures
+                .slice()
+                .sort((a, b) => Number(a.fips === selectedFips) - Number(b.fips === selectedFips) || Number(a.fips === hoveredFips) - Number(b.fips === hoveredFips))
+                .map((feat) => {
                 const county = countyLookup.get(feat.fips);
                 const isFilteredOut = !county;
                 const score = county ? getMetricScore(county, metric) : 0;
@@ -189,16 +202,20 @@ export function NorthCarolinaMap({
                 const isSelected = selectedFips === feat.fips;
                 const isHovered = hoveredFips === feat.fips;
 
-                const fill = isFilteredOut ? 'var(--map-muted)' : tier.fill;
-                const stroke = isSelected ? 'var(--purple)' : isHovered ? 'var(--ink)' : 'var(--canvas)';
-                const strokeWidth = isSelected ? 2.4 : isHovered ? 1.6 : 0.75;
+                const fill = isFilteredOut
+                  ? 'var(--map-muted)'
+                  : tier.label === 'Very High'
+                    ? 'url(#risk-vh-hatch)'
+                    : tier.fill;
+                const stroke = isSelected ? 'var(--purple)' : isHovered ? 'var(--ink)' : 'var(--map-stroke)';
+                const strokeWidth = isSelected ? 3 : isHovered ? 1.8 : 0.9;
 
                 return (
                   <path
                     key={feat.fips}
                     d={feat.d}
                     fill={fill}
-                    fillOpacity={isFilteredOut ? 0.35 : isHovered || isSelected ? 0.96 : 0.86}
+                    fillOpacity={isFilteredOut ? 0.4 : 1}
                     stroke={stroke}
                     strokeWidth={strokeWidth}
                     className={`county-path ${isSelected ? 'selected' : ''}`}
@@ -225,7 +242,6 @@ export function NorthCarolinaMap({
                 );
               })}
 
-              {/* Highlight active project counties with subtle indicator dots */}
               {projectedFeatures.map((feat) => {
                 const county = countyLookup.get(feat.fips);
                 if (!county || county.activeProjectCount === 0) return null;
@@ -234,12 +250,31 @@ export function NorthCarolinaMap({
                     key={`dot-${feat.fips}`}
                     cx={feat.center[0]}
                     cy={feat.center[1]}
-                    r={3.2}
+                    r={3.4}
                     fill="var(--panel)"
                     stroke="var(--purple)"
-                    strokeWidth={1.3}
+                    strokeWidth={1.6}
                     pointerEvents="none"
                   />
+                );
+              })}
+
+              {projectedFeatures.map((feat) => {
+                const isSelected = selectedFips === feat.fips;
+                const isHovered = hoveredFips === feat.fips;
+                if (!isSelected && !isHovered) return null;
+                const county = countyLookup.get(feat.fips);
+                const label = county?.name ?? feat.name;
+                return (
+                  <text
+                    key={`label-${feat.fips}`}
+                    className="county-label"
+                    x={feat.center[0]}
+                    y={feat.center[1] - 8}
+                    textAnchor="middle"
+                  >
+                    {label}
+                  </text>
                 );
               })}
             </g>

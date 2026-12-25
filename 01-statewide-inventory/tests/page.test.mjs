@@ -37,3 +37,16 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });
+
+test('B3-A stylesheet locks IBM Plex and high-contrast selection', () => {
+  assert.match(css, /font-family: 'IBM Plex Sans'/);
+  assert.match(css, /font-family: 'IBM Plex Mono'/);
+  assert.match(css, /--font-sans: 'IBM Plex Sans'/);
+  assert.match(css, /--font-mono: 'IBM Plex Mono'/);
+  assert.match(css, /font-display: block/);
+  assert.match(css, /::selection/);
+  assert.match(css, /--selection-bg/);
+  assert.match(css, /option:checked/);
+  assert.doesNotMatch(css, /Georgia|Times New Roman|Arial|Helvetica|Segoe UI|ui-monospace|fonts\.googleapis/i);
+  assert.doesNotMatch(html, /Georgia|Times New Roman|fonts\.googleapis|Segoe UI/i);
+});

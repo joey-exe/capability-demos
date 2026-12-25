@@ -4,7 +4,7 @@
   font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url('./fonts/IBMPlexSans-Latin-400.woff2') format('woff2');
 }
 
@@ -12,7 +12,7 @@
   font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
+  font-display: block;
   src: url('./fonts/IBMPlexSans-Latin-500.woff2') format('woff2');
 }
 
@@ -20,7 +20,7 @@
   font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
   src: url('./fonts/IBMPlexSans-Latin-600.woff2') format('woff2');
 }
 
@@ -28,7 +28,7 @@
   font-family: 'IBM Plex Mono';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url('./fonts/IBMPlexMono-Latin-400.woff2') format('woff2');
 }
 
@@ -36,18 +36,23 @@
   font-family: 'IBM Plex Mono';
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
+  font-display: block;
   src: url('./fonts/IBMPlexMono-Latin-500.woff2') format('woff2');
 }
 
 :root,
 html[data-theme='daylight'] {
   color-scheme: light;
+  --font-sans: 'IBM Plex Sans';
+  --font-mono: 'IBM Plex Mono';
+  --bs-font-sans-serif: 'IBM Plex Sans';
+  --bs-font-monospace: 'IBM Plex Mono';
+  --bs-body-font-family: 'IBM Plex Sans';
   --canvas: #f6f7f9;
   --panel: #ffffff;
   --panel-alt: #eef1f5;
-  --border: #d4d9e1;
-  --border-strong: #b5becc;
+  --border: #b5becc;
+  --border-strong: #525c6b;
   --ink: #111418;
   --ink-muted: #525c6b;
   --purple: #5b21b6;
@@ -67,18 +72,26 @@ html[data-theme='daylight'] {
   --risk-mod-fill: #525c6b;
   --risk-rl-fill: #0369a1;
   --risk-vl-fill: #047857;
-  --map-muted: #d4d9e1;
-  --map-canvas: #eef1f5;
+  --map-muted: #cbd5e1;
+  --map-canvas: #e2e8f0;
+  --map-stroke: #111418;
+  --selection-bg: #5b21b6;
+  --selection-fg: #ffffff;
   --radius: 2px;
 }
 
 html[data-theme='command-dark'] {
   color-scheme: dark;
+  --font-sans: 'IBM Plex Sans';
+  --font-mono: 'IBM Plex Mono';
+  --bs-font-sans-serif: 'IBM Plex Sans';
+  --bs-font-monospace: 'IBM Plex Mono';
+  --bs-body-font-family: 'IBM Plex Sans';
   --canvas: #0b0d10;
   --panel: #13171d;
   --panel-alt: #0f1318;
-  --border: #262d38;
-  --border-strong: #384252;
+  --border: #384252;
+  --border-strong: #8b95a5;
   --ink: #f2f4f8;
   --ink-muted: #8b95a5;
   --purple: #a78bfa;
@@ -98,8 +111,11 @@ html[data-theme='command-dark'] {
   --risk-mod-fill: #8b95a5;
   --risk-rl-fill: #38bdf8;
   --risk-vl-fill: #34d399;
-  --map-muted: #262d38;
+  --map-muted: #384252;
   --map-canvas: #0f1318;
+  --map-stroke: #f2f4f8;
+  --selection-bg: #a78bfa;
+  --selection-fg: #0b0d10;
 }
 
 *,
@@ -110,20 +126,67 @@ html[data-theme='command-dark'] {
 
 html {
   background: var(--canvas);
+  font-family: var(--font-sans);
 }
 
 body {
   margin: 0;
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   background: var(--canvas);
   color: var(--ink);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+button,
+input,
+select,
+textarea,
+option,
+optgroup,
+svg,
+svg text {
+  font-family: var(--font-sans);
+}
+
+select,
+option,
+optgroup {
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+option:checked,
+option:hover,
+option:focus {
+  background-color: var(--purple);
+  color: var(--on-purple);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+::-moz-selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 :focus-visible {
   outline: 2px solid var(--purple);
   outline-offset: 2px;
+}
+
+.command-bar :focus-visible {
+  outline-color: var(--on-purple);
+}
+
+.command-bar .theme-opt.is-active:focus-visible,
+.command-bar .theme-opt[aria-pressed='true']:focus-visible {
+  outline-color: var(--on-purple);
+  outline-offset: 3px;
 }
 
 .skip-link {
@@ -155,7 +218,7 @@ body {
 
 .micro-label {
   display: inline-block;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -166,7 +229,7 @@ body {
 
 .mono,
 .tabular {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -195,7 +258,7 @@ body {
   border-right: 1px solid var(--border);
   background: transparent;
   color: var(--ink);
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -282,7 +345,7 @@ body {
   background: var(--cyan-well);
   color: var(--cyan);
   border: 1px solid var(--cyan);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -334,7 +397,7 @@ body {
 
 .report-page .summary strong {
   display: block;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 1.35rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -425,6 +488,17 @@ body {
   background: var(--panel-alt);
 }
 
+.report-page tbody tr:hover,
+.report-page tbody tr:focus-within {
+  background: var(--purple-well);
+}
+
+.report-page tbody tr[aria-selected='true'],
+.report-page tbody tr.selected-row {
+  background: var(--purple-well);
+  box-shadow: inset 3px 0 0 var(--purple);
+}
+
 .report-page caption {
   text-align: left;
   font-weight: 600;
@@ -450,7 +524,9 @@ body {
   font-size: 0.85rem;
 }
 
-.report-page input[type='text'] {
+.report-page input[type='text'],
+.report-page input[type='search'],
+.report-page select {
   background: var(--panel);
   color: var(--ink);
   border: 1px solid var(--border-strong);
@@ -458,6 +534,12 @@ body {
   font: inherit;
   width: min(40rem, 100%);
   border-radius: var(--radius);
+}
+
+.report-page select option,
+.report-page select optgroup {
+  background: var(--panel);
+  color: var(--ink);
 }
 
 .report-page footer {
@@ -503,12 +585,16 @@ body {
 .status-approved {
   background: var(--green-well);
   color: var(--green);
+  font-weight: 600;
+  border: 1px solid var(--green);
 }
 
 .criticality-important,
 .status-under-review {
   background: var(--orange-well);
   color: var(--orange);
+  font-weight: 600;
+  border: 1px solid var(--orange);
 }
 
 .criticality-deferrable,
@@ -517,17 +603,47 @@ body {
 .status-completed,
 .status-on-hold {
   background: var(--panel-alt);
-  color: var(--ink-muted);
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
 }
 
 .status-in-progress {
   background: var(--purple-well);
   color: var(--purple);
+  font-weight: 600;
+  border: 1px solid var(--purple);
 }
 
 .milestone-blocked {
   background: var(--orange-well);
   color: var(--orange);
+  font-weight: 600;
+  border: 1px solid var(--orange);
+}
+
+.filter-chip,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.filter-chip.is-active,
+.filter-chip[aria-pressed='true'],
+.filter-chip[aria-selected='true'],
+.pill.is-active {
+  background: var(--purple);
+  color: var(--on-purple);
+  border-color: var(--purple);
 }
 
 #status,
