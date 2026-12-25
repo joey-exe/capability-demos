@@ -37,6 +37,11 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(css, /\.criticality-mission-essential/);
   assert.match(css, /\.criticality-important/);
   assert.match(css, /\.criticality-deferrable/);
+  assert.match(css, /--crit-me-fg: #b91c1c/);
+  assert.match(css, /--crit-imp-fg: #854d0e/);
+  assert.match(css, /--crit-def-fg: #0369a1/);
+  const meRule = css.match(/\.criticality-mission-essential\s*\{[^}]+\}/)[0];
+  assert.doesNotMatch(meRule, /--green/);
   assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
 });

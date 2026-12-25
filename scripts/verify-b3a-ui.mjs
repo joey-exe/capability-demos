@@ -148,6 +148,68 @@ async function inspectFonts(page, label) {
   return result;
 }
 
+async function inspectCriticality(page, label, required = true) {
+  if (required) {
+    await page.locator('.criticality-mission-essential').first().waitFor({ timeout: 10000 });
+  } else {
+    const found = await page.locator('.criticality-mission-essential, .criticality-important, .criticality-deferrable').count();
+    if (!found) return;
+  }
+  const result = await page.evaluate(() => {
+    function parseRgb(c) {
+      const m = String(c).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+    }
+    function lum([r, g, b]) {
+      const lin = [r, g, b].map((v) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+    function ratio(fg, bg) {
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      return (a + 0.05) / (b + 0.05);
+    }
+    return ['criticality-mission-essential', 'criticality-important', 'criticality-deferrable'].map((cls) => {
+      const el = document.querySelector('.' + cls);
+      if (!el) return { cls, missing: true };
+      const cs = getComputedStyle(el);
+      const fg = parseRgb(cs.color);
+      const bg = parseRgb(cs.backgroundColor);
+      return {
+        cls,
+        color: cs.color,
+        background: cs.backgroundColor,
+        contrast: fg && bg ? ratio(fg, bg) : 0,
+        fg,
+        bg
+      };
+    });
+  });
+  for (const row of result) {
+    if (row.missing) {
+      if (required) failures.push(`${label}: missing .${row.cls}`);
+      continue;
+    }
+    if (row.contrast < 4.5) {
+      failures.push(`${label} ${row.cls} contrast ${row.contrast.toFixed(2)}:1 (${row.color} on ${row.background})`);
+    }
+  }
+  const me = result.find((row) => row.cls === 'criticality-mission-essential');
+  const imp = result.find((row) => row.cls === 'criticality-important');
+  const def = result.find((row) => row.cls === 'criticality-deferrable');
+  if (me?.fg && !(me.fg[0] > me.fg[1] && me.fg[0] > me.fg[2])) {
+    failures.push(`${label}: mission-essential text is not red/crimson (${me.color})`);
+  }
+  if (imp?.fg && !(imp.fg[0] > imp.fg[2] && imp.fg[1] > imp.fg[2])) {
+    failures.push(`${label}: important text is not yellow/ochre (${imp.color})`);
+  }
+  if (def?.fg && !(def.fg[2] > def.fg[0])) {
+    failures.push(`${label}: deferrable text is not cyan/blue (${def.color})`);
+  }
+}
+
 async function shot(page, name) {
   const file = path.join(artifacts, `${name}.png`);
   await page.screenshot({ path: file, fullPage: false });
@@ -180,6 +242,11 @@ for (const theme of themes) {
       await page.waitForTimeout(400);
     }
     await page.locator('.theme-opt.is-active, .theme-opt[aria-pressed="true"]').first().waitFor();
+    if (pageDef.id === '01' || pageDef.id === '03') {
+      await inspectCriticality(page, `${pageDef.id}/${theme}`, true);
+    } else if (pageDef.id === '04') {
+      await inspectCriticality(page, `${pageDef.id}/${theme}`, false);
+    }
     await shot(page, `${pageDef.id}-selected-${theme}`);
     await context.close();
   }

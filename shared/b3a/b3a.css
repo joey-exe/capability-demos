@@ -73,6 +73,13 @@ html[data-theme='daylight'] {
   --crimson: #b91c1c;
   --on-crimson: #ffffff;
   --crimson-well: #fee2e2;
+  /* Recovery criticality: highest urgency is red, not green. */
+  --crit-me-bg: #fee2e2;
+  --crit-me-fg: #b91c1c;
+  --crit-imp-bg: #fef9c3;
+  --crit-imp-fg: #854d0e;
+  --crit-def-bg: #e0f2fe;
+  --crit-def-fg: #0369a1;
   --command-bg: #0f172a;
   --command-ink: #f8fafc;
   --command-muted: #94a3b8;
@@ -124,6 +131,12 @@ html[data-theme='command-dark'] {
   --crimson: #f87171;
   --on-crimson: #090b0e;
   --crimson-well: #3a1414;
+  --crit-me-bg: #3a1414;
+  --crit-me-fg: #fca5a5;
+  --crit-imp-bg: #3a2a0a;
+  --crit-imp-fg: #fde68a;
+  --crit-def-bg: #0e2636;
+  --crit-def-fg: #38bdf8;
   --command-bg: #090b0e;
   --command-ink: #e8eef4;
   --command-muted: #8b95a5;
@@ -760,7 +773,27 @@ a.hub-card {
   font-size: 0.9rem;
 }
 
-.criticality-mission-essential,
+.criticality-mission-essential {
+  background: var(--crit-me-bg);
+  color: var(--crit-me-fg);
+  font-weight: 600;
+  border: 1px solid var(--crit-me-fg);
+}
+
+.criticality-important {
+  background: var(--crit-imp-bg);
+  color: var(--crit-imp-fg);
+  font-weight: 600;
+  border: 1px solid var(--crit-imp-fg);
+}
+
+.criticality-deferrable {
+  background: var(--crit-def-bg);
+  color: var(--crit-def-fg);
+  font-weight: 600;
+  border: 1px solid var(--crit-def-fg);
+}
+
 .status-approved {
   background: var(--green-well);
   color: var(--green);
@@ -768,7 +801,6 @@ a.hub-card {
   border: 1px solid var(--green);
 }
 
-.criticality-important,
 .status-under-review {
   background: var(--orange-well);
   color: var(--orange);
@@ -776,7 +808,6 @@ a.hub-card {
   border: 1px solid var(--orange);
 }
 
-.criticality-deferrable,
 .status-draft,
 .status-proposed,
 .status-completed,
