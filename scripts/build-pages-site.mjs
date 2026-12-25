@@ -141,19 +141,60 @@ function hubPage() {
     </div>
   </header>
   <p id="theme-status" class="sr-only" aria-live="polite">Theme: Daylight Technical</p>
-  <div class="wrap">
-    <header>
+  <div class="wrap wrap-wide">
+    <header class="page-hero">
       <p class="sim-banner">Simulated data. Not live agency data.</p>
-      <p>Sample and public data. These pages run from files in the browser.</p>
+      <p class="page-hero-meta">5 demos · Static GitHub Pages · WCAG 2.1 AA · Section 508</p>
       <h1>Capability demos</h1>
+      <p>Sample and public data. These pages run from files in the browser.</p>
     </header>
     <main id="main-content">
-      <ul class="hub-list">
-        <li><a href="01/index.html">Demo 1: Statewide prioritized inventory</a><p>Prioritized critical processes and supporting systems.</p></li>
-        <li><a href="02/index.html">Demo 2: Legacy data migration</a><p>Normalizes county plan and mitigation-action rows.</p></li>
-        <li><a href="03/index.html">Demo 3: Recovery sequence and technical gaps</a><p>Cycle-free recovery order and gap flags.</p></li>
-        <li><a href="04/index.html">Demo 4: Recovery roadmap and local questions</a><p>Gap closure actions and air-gapped Q&amp;A.</p></li>
-        <li><a href="05/index.html">Demo 5: Hazard Risk Explorer (Full Stack Demo)</a><p>This copy reads the public county seed. Word and PDF reports download in the browser. SQL Server, Entra ID, and edits run on the local stack.</p></li>
+      <ul class="hub-grid">
+        <li>
+          <a class="hub-card" href="01/index.html">
+            <span class="hub-card-index">01</span>
+            <div class="hub-card-tags"><span class="hub-tag">Inventory</span><span class="hub-tag">NCDIT</span></div>
+            <h2>Statewide prioritized inventory</h2>
+            <p>Prioritized critical processes and supporting systems.</p>
+            <div class="hub-card-stack"><span class="hub-stack">CSV</span><span class="hub-stack">Node</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="hub-card" href="02/index.html">
+            <span class="hub-card-index">02</span>
+            <div class="hub-card-tags"><span class="hub-tag">Migration</span><span class="hub-tag">NCEM</span></div>
+            <h2>Legacy data migration</h2>
+            <p>Normalizes county plan and mitigation-action rows.</p>
+            <div class="hub-card-stack"><span class="hub-stack">ETL</span><span class="hub-stack">Quarantine</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="hub-card" href="03/index.html">
+            <span class="hub-card-index">03</span>
+            <div class="hub-card-tags"><span class="hub-tag">Recovery</span><span class="hub-tag">508 / WCAG</span></div>
+            <h2>Recovery sequence and technical gaps</h2>
+            <p>Cycle-free recovery order and gap flags.</p>
+            <div class="hub-card-stack"><span class="hub-stack">Graph</span><span class="hub-stack">Axe</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="hub-card" href="04/index.html">
+            <span class="hub-card-index">04</span>
+            <div class="hub-card-tags"><span class="hub-tag">Roadmap</span><span class="hub-tag">Air-gap</span></div>
+            <h2>Recovery roadmap and local questions</h2>
+            <p>Gap closure actions and air-gapped Q&amp;A.</p>
+            <div class="hub-card-stack"><span class="hub-stack">Offline</span><span class="hub-stack">Local files</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="hub-card" href="05/index.html">
+            <span class="hub-card-index">05</span>
+            <div class="hub-card-tags"><span class="hub-tag">Flagship</span><span class="hub-tag">100 Counties</span></div>
+            <h2>Hazard Risk Explorer (Full Stack Demo)</h2>
+            <p>This copy reads the public county seed. Word and PDF reports download in the browser. SQL Server, Entra ID, and edits run on the local stack.</p>
+            <div class="hub-card-stack"><span class="hub-stack">React 18</span><span class="hub-stack">Bootstrap 5.3</span><span class="hub-stack">.NET 10</span></div>
+          </a>
+        </li>
       </ul>
     </main>
     <footer>

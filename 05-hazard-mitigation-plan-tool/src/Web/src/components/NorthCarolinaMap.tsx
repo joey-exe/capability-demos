@@ -127,11 +127,7 @@ export function NorthCarolinaMap({
           <div className="legend-swatches">
             {RISK_LEGEND_TIERS.map((tier) => (
               <span key={tier.label} className="legend-item">
-                <span
-                  className={tier.label === 'Very High' ? 'swatch swatch-vh' : 'swatch'}
-                  style={tier.label === 'Very High' ? undefined : { backgroundColor: tier.color }}
-                  aria-hidden="true"
-                />
+                <span className="swatch" style={{ backgroundColor: tier.color }} aria-hidden="true" />
                 <span>
                   {tier.label} ({tier.range})
                 </span>
@@ -184,12 +180,6 @@ export function NorthCarolinaMap({
             aria-label="Interactive choropleth map of all 100 North Carolina counties colored by FEMA hazard risk score. Use Tab to focus counties and Enter to open details."
             style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
           >
-            <defs>
-              <pattern id="risk-vh-hatch" patternUnits="userSpaceOnUse" width="7" height="7">
-                <rect width="7" height="7" fill="var(--risk-vh-fill)" />
-                <path d="M0 7 L7 0" stroke="var(--panel)" strokeWidth="1.35" />
-              </pattern>
-            </defs>
             <g>
               {projectedFeatures
                 .slice()
@@ -202,13 +192,13 @@ export function NorthCarolinaMap({
                 const isSelected = selectedFips === feat.fips;
                 const isHovered = hoveredFips === feat.fips;
 
-                const fill = isFilteredOut
-                  ? 'var(--map-muted)'
-                  : tier.label === 'Very High'
-                    ? 'url(#risk-vh-hatch)'
-                    : tier.fill;
-                const stroke = isSelected ? 'var(--purple)' : isHovered ? 'var(--ink)' : 'var(--map-stroke)';
-                const strokeWidth = isSelected ? 3 : isHovered ? 1.8 : 0.9;
+                const fill = isFilteredOut ? 'var(--map-muted)' : tier.fill;
+                const stroke = isSelected
+                  ? 'var(--map-select)'
+                  : isHovered
+                    ? 'var(--map-select-halo)'
+                    : 'var(--map-stroke)';
+                const strokeWidth = isSelected ? 2.8 : isHovered ? 1.8 : 0.85;
 
                 return (
                   <path
@@ -242,6 +232,19 @@ export function NorthCarolinaMap({
                 );
               })}
 
+              {projectedFeatures
+                .filter((feat) => feat.fips === selectedFips)
+                .map((feat) => (
+                  <path
+                    key={`halo-${feat.fips}`}
+                    d={feat.d}
+                    fill="none"
+                    stroke="var(--map-select-halo)"
+                    strokeWidth={5}
+                    pointerEvents="none"
+                  />
+                ))}
+
               {projectedFeatures.map((feat) => {
                 const county = countyLookup.get(feat.fips);
                 if (!county || county.activeProjectCount === 0) return null;
@@ -252,7 +255,7 @@ export function NorthCarolinaMap({
                     cy={feat.center[1]}
                     r={3.4}
                     fill="var(--panel)"
-                    stroke="var(--purple)"
+                    stroke="var(--map-select-halo)"
                     strokeWidth={1.6}
                     pointerEvents="none"
                   />

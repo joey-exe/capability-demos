@@ -11,7 +11,7 @@ interface CountyComparisonViewProps {
   onNotify: (msg: string) => void;
 }
 
-const SERIES_COLORS = ['var(--purple)', 'var(--orange)', 'var(--green)'];
+const SERIES_COLORS = ['var(--accent)', 'var(--orange)', 'var(--green)'];
 
 export function CountyComparisonView({
   counties,
@@ -78,7 +78,7 @@ export function CountyComparisonView({
 
       <div className="filter-bar">
         <label className="filter-field">
-          <span>County A (Purple)</span>
+          <span>County A (Cyan)</span>
           <select className="compare-select" value={fipsA} onChange={(e) => setFipsA(e.target.value)}>
             {counties.map((c) => (
               <option key={c.fips} value={c.fips}>

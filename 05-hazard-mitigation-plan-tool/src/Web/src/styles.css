@@ -6,8 +6,8 @@
   --bs-border-radius: 2px;
   --bs-border-radius-sm: 2px;
   --bs-border-radius-lg: 2px;
-  --bs-primary: var(--purple);
-  --bs-link-color: var(--purple);
+  --bs-primary: var(--accent);
+  --bs-link-color: var(--accent);
   --bs-body-font-family: var(--font-sans);
   --bs-font-sans-serif: var(--font-sans);
   --bs-font-monospace: var(--font-mono);
@@ -48,8 +48,8 @@ optgroup,
 option:checked,
 option:hover,
 .form-select option:checked {
-  background-color: var(--purple);
-  color: var(--on-purple);
+  background-color: var(--accent);
+  color: var(--on-accent);
 }
 
 svg,
@@ -59,12 +59,12 @@ svg tspan {
 }
 
 :focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .topbar :focus-visible {
-  outline-color: var(--on-purple);
+  outline-color: var(--command-line);
 }
 
 .topbar .nav-btn.active:focus-visible,
@@ -96,8 +96,8 @@ svg tspan {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--purple);
-  color: var(--on-purple);
+  background: var(--accent);
+  color: var(--on-accent);
   padding: 10px 16px;
   font-weight: 600;
   z-index: 999;
@@ -135,8 +135,8 @@ svg tspan {
   width: 48px;
   height: 48px;
   border-radius: var(--radius);
-  background: var(--purple);
-  color: var(--on-purple);
+  background: var(--accent);
+  color: var(--on-accent);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -186,7 +186,7 @@ svg tspan {
 
 .btn-microsoft:hover:not(:disabled) {
   background: var(--panel-alt);
-  border-color: var(--purple);
+  border-color: var(--accent);
 }
 
 .helper-text {
@@ -232,7 +232,7 @@ svg tspan {
 
 .persona-card:hover:not(:disabled) {
   background: var(--panel);
-  border-color: var(--purple);
+  border-color: var(--accent);
 }
 
 .persona-header {
@@ -261,15 +261,16 @@ svg tspan {
 }
 
 .topbar {
-  background: var(--purple);
-  color: var(--on-purple);
-  padding: 10px 16px;
+  background: var(--command-bg);
+  color: var(--command-ink);
+  padding: 12px 20px 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid var(--border-strong);
+  border-bottom: 1px solid color-mix(in srgb, var(--command-ink) 14%, transparent);
+  box-shadow: inset 0 -2px 0 var(--command-line);
 }
 
 .topbar-left {
@@ -282,8 +283,9 @@ svg tspan {
   width: 36px;
   height: 36px;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--on-purple) 16%, transparent);
-  color: var(--on-purple);
+  background: color-mix(in srgb, var(--command-line) 18%, transparent);
+  color: var(--command-line);
+  border: 1px solid color-mix(in srgb, var(--command-line) 45%, transparent);
   display: grid;
   place-items: center;
 }
@@ -292,8 +294,7 @@ svg tspan {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--on-purple);
-  opacity: 0.85;
+  color: var(--command-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -302,41 +303,41 @@ svg tspan {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .topbar .muted {
-  color: var(--on-purple);
-  opacity: 0.8;
+  color: var(--command-muted);
 }
 
 .primary-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: var(--radius);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--on-purple);
-  font-size: 0.86rem;
+  color: var(--command-ink);
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .nav-btn:hover {
-  background: color-mix(in srgb, var(--on-purple) 14%, transparent);
+  background: color-mix(in srgb, var(--command-ink) 8%, transparent);
 }
 
 .nav-btn.active {
-  background: var(--on-purple);
-  color: var(--purple);
-  border-color: var(--on-purple);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .topbar-user {
@@ -349,43 +350,43 @@ svg tspan {
 }
 
 .topbar .theme-switch {
-  background: color-mix(in srgb, var(--on-purple) 12%, transparent);
-  border-color: color-mix(in srgb, var(--on-purple) 35%, transparent);
+  background: color-mix(in srgb, var(--command-ink) 6%, transparent);
+  border-color: color-mix(in srgb, var(--command-ink) 22%, transparent);
 }
 
 .topbar .theme-switch .micro-label {
-  color: var(--on-purple);
-  border-right-color: color-mix(in srgb, var(--on-purple) 35%, transparent);
+  color: var(--command-muted);
+  border-right-color: color-mix(in srgb, var(--command-ink) 18%, transparent);
 }
 
 .topbar .theme-opt {
-  color: var(--on-purple);
-  border-right-color: color-mix(in srgb, var(--on-purple) 35%, transparent);
+  color: var(--command-ink);
+  border-right-color: color-mix(in srgb, var(--command-ink) 18%, transparent);
 }
 
 .topbar .theme-opt:hover {
-  background: color-mix(in srgb, var(--on-purple) 16%, transparent);
+  background: color-mix(in srgb, var(--command-ink) 10%, transparent);
 }
 
 .topbar .theme-opt.is-active,
 .topbar .theme-opt[aria-pressed='true'] {
-  background: var(--on-purple);
-  color: var(--purple);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .persona-switcher {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: color-mix(in srgb, var(--on-purple) 12%, transparent);
+  background: color-mix(in srgb, var(--command-ink) 6%, transparent);
   padding: 4px 8px;
   border-radius: var(--radius);
 }
 
 .persona-switcher select {
-  background: color-mix(in srgb, var(--on-purple) 10%, transparent);
-  color: var(--on-purple);
-  border: 1px solid color-mix(in srgb, var(--on-purple) 40%, transparent);
+  background: color-mix(in srgb, var(--command-ink) 8%, transparent);
+  color: var(--command-ink);
+  border: 1px solid color-mix(in srgb, var(--command-ink) 28%, transparent);
   font-size: 0.8rem;
   max-width: 190px;
   color-scheme: inherit;
@@ -398,8 +399,8 @@ svg tspan {
 }
 
 .persona-switcher select option:checked {
-  background: var(--purple);
-  color: var(--on-purple);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .user-badge {
@@ -431,9 +432,9 @@ svg tspan {
 }
 
 .role-pill.role-analyst {
-  background: var(--purple-well);
-  color: var(--purple);
-  border-color: var(--purple);
+  background: var(--accent-well);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .role-pill.role-admin {
@@ -484,10 +485,23 @@ svg tspan {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 14px 16px 14px 14px;
   display: flex;
   flex-direction: column;
   gap: 3px;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.kpi-card:nth-child(2) {
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.kpi-card:nth-child(3) {
+  box-shadow: inset 3px 0 0 var(--crimson);
+}
+
+.kpi-card:nth-child(4) {
+  box-shadow: inset 3px 0 0 var(--green);
 }
 
 .kpi-label {
@@ -501,9 +515,10 @@ svg tspan {
 
 .kpi-value {
   font-family: var(--font-mono);
-  font-size: 1.4rem;
+  font-size: 1.55rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
   color: var(--ink);
 }
 
@@ -554,6 +569,7 @@ svg tspan {
   flex-wrap: wrap;
   gap: 12px;
   align-items: flex-end;
+  box-shadow: inset 0 2px 0 var(--command-line);
 }
 
 .filter-field {
@@ -572,7 +588,7 @@ svg tspan {
 
 .compare-select {
   border-width: 2px;
-  border-color: var(--purple);
+  border-color: var(--accent);
 }
 
 .filter-bar .filter-field:nth-of-type(2) .compare-select {
@@ -624,18 +640,18 @@ textarea {
 }
 
 .toggle-btn:hover {
-  background: var(--purple-well);
-  color: var(--purple);
+  background: var(--accent-well);
+  color: var(--accent);
 }
 
 .toggle-btn.active {
-  background: var(--purple);
-  color: var(--on-purple);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .toggle-btn.active:hover {
-  background: var(--purple);
-  color: var(--on-purple);
+  background: var(--accent);
+  color: var(--on-accent);
   filter: brightness(1.06);
 }
 
@@ -707,21 +723,11 @@ textarea {
 }
 
 .swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: var(--radius);
+  width: 16px;
+  height: 10px;
+  border-radius: 0;
   border: 1px solid var(--map-stroke);
   box-shadow: inset 0 0 0 1px var(--panel);
-}
-
-.swatch.swatch-vh {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--risk-vh-fill),
-    var(--risk-vh-fill) 3px,
-    var(--panel) 3px,
-    var(--panel) 5px
-  );
 }
 
 .zoom-controls {
@@ -762,8 +768,8 @@ textarea {
 
 .county-path.selected,
 .county-path[aria-pressed='true'] {
-  stroke: var(--purple);
-  stroke-width: 3;
+  stroke: var(--map-select);
+  stroke-width: 2.6;
   fill-opacity: 1;
 }
 
@@ -784,7 +790,7 @@ textarea {
   left: 12px;
   background: var(--panel);
   color: var(--ink);
-  border: 2px solid var(--purple);
+  border: 2px solid var(--accent);
   padding: 10px 12px;
   border-radius: var(--radius);
   font-size: 0.82rem;
@@ -827,6 +833,7 @@ textarea {
   gap: 14px;
   max-height: 82vh;
   overflow-y: auto;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .drawer-header {
@@ -900,16 +907,16 @@ textarea {
 }
 
 .tab-btn:hover {
-  background: var(--purple-well);
-  color: var(--purple);
-  border-color: var(--purple);
+  background: var(--accent-well);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .tab-btn.active,
 .tab-btn[aria-selected='true'] {
-  background: var(--purple);
-  color: var(--on-purple);
-  border-color: var(--purple);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .hazard-list,
@@ -951,7 +958,7 @@ textarea {
 .progress-fill {
   height: 100%;
   border-radius: var(--radius);
-  background: var(--purple);
+  background: var(--accent);
 }
 
 .disaster-card {
@@ -1004,7 +1011,7 @@ textarea {
 }
 
 .table-scroll:focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
@@ -1039,14 +1046,14 @@ textarea {
 
 .data-table tbody tr:hover,
 .data-table tbody tr:focus-within {
-  background: var(--purple-well);
+  background: var(--accent-well);
 }
 
 .selected-row,
 .data-table tbody tr.selected-row,
 .data-table tbody tr[aria-selected='true'] {
-  background: var(--purple-well) !important;
-  box-shadow: inset 3px 0 0 var(--purple);
+  background: var(--accent-well) !important;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .selected-row td:first-child,
@@ -1089,9 +1096,9 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--purple);
-  color: var(--on-purple);
-  border: 1px solid var(--purple);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
   padding: 8px 14px;
 }
 
@@ -1113,7 +1120,7 @@ textarea {
 .btn-link {
   background: transparent;
   border: none;
-  color: var(--purple);
+  color: var(--accent);
   padding: 2px 4px;
   text-decoration: underline;
 }
@@ -1126,9 +1133,9 @@ textarea {
 }
 
 .icon-btn.light {
-  background: color-mix(in srgb, var(--on-purple) 14%, transparent);
-  color: var(--on-purple);
-  border-color: color-mix(in srgb, var(--on-purple) 35%, transparent);
+  background: color-mix(in srgb, var(--command-ink) 8%, transparent);
+  color: var(--command-ink);
+  border-color: color-mix(in srgb, var(--command-ink) 28%, transparent);
 }
 
 .icon-btn.danger {
@@ -1156,8 +1163,8 @@ textarea {
   font-weight: 700;
   padding: 2px 7px;
   border-radius: var(--radius);
-  background: var(--purple-well);
-  color: var(--purple);
+  background: var(--accent-well);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -1360,7 +1367,7 @@ textarea {
 }
 
 .compare-card {
-  border-top: 3px solid var(--purple);
+  border-top: 3px solid var(--accent);
 }
 
 .compare-card-head,
@@ -1467,14 +1474,14 @@ textarea {
 .chart-bar-btn:hover,
 .chart-bar-btn:focus-visible {
   background: var(--panel);
-  border-color: var(--purple);
+  border-color: var(--accent);
 }
 
 .chart-bar-btn.is-selected,
 .chart-bar-btn[aria-pressed='true'] {
-  background: var(--purple-well);
-  border-color: var(--purple);
-  box-shadow: inset 3px 0 0 var(--purple);
+  background: var(--accent-well);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .chart-static-row {

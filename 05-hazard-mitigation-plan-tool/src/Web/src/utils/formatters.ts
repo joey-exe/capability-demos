@@ -29,17 +29,17 @@ export interface RiskTierStyle {
 }
 
 /**
- * B3-A risk ramp: Hazard Orange (high), muted ink (moderate),
- * Orbital Cyan / Nominal Green (low). Labels travel with every swatch.
+ * 5-tier cartographic ramp: teal -> steel blue -> amber -> burnt orange -> crimson.
+ * Labels travel with every swatch.
  */
 export function getRiskTier(score: number): RiskTierStyle {
   if (score >= 78) {
     return {
       label: 'Very High',
       fill: 'var(--risk-vh-fill)',
-      badgeBg: 'var(--orange)',
-      badgeText: 'var(--on-orange)',
-      border: 'var(--orange)'
+      badgeBg: 'var(--crimson)',
+      badgeText: 'var(--on-crimson)',
+      border: 'var(--crimson)'
     };
   }
   if (score >= 60) {
@@ -55,9 +55,9 @@ export function getRiskTier(score: number): RiskTierStyle {
     return {
       label: 'Relatively Moderate',
       fill: 'var(--risk-mod-fill)',
-      badgeBg: 'var(--panel-alt)',
-      badgeText: 'var(--ink)',
-      border: 'var(--border-strong)'
+      badgeBg: 'var(--amber-well)',
+      badgeText: 'var(--amber)',
+      border: 'var(--amber)'
     };
   }
   if (score >= 25) {

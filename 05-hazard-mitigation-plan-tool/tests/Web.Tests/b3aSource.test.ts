@@ -26,10 +26,13 @@ describe('B3-A type and selection lock', () => {
     expect(indexHtml).not.toMatch(/fonts\.google/i);
   });
 
-  it('map paints selected counties on top with hatch and ink strokes', () => {
-    expect(mapSrc).toContain('url(#risk-vh-hatch)');
+  it('map paints selected counties on top with cyan/white selection and ink strokes', () => {
+    expect(mapSrc).not.toContain('url(#risk-vh-hatch)');
     expect(mapSrc).toContain('var(--map-stroke)');
+    expect(mapSrc).toContain('var(--map-select)');
     expect(mapSrc).toContain('className="county-label"');
+    expect(b3aCss).not.toMatch(/purple/i);
+    expect(appCss).not.toMatch(/purple/i);
   });
 
   it('separates Very High and Relatively High badge treatments', () => {

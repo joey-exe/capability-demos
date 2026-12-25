@@ -31,7 +31,7 @@ test('serves the inventory page and JSON report on localhost', async () => {
 
   const css = await fetch(`http://127.0.0.1:${port}/b3a/b3a.css`);
   assert.equal(css.status, 200);
-  assert.match(await css.text(), /--purple: #5b21b6/);
+  assert.match(await css.text(), /--accent: #0369a1/);
   const themeJs = await fetch(`http://127.0.0.1:${port}/b3a/theme.js`);
   assert.equal(themeJs.status, 200);
   assert.match(await themeJs.text(), /mycelium-b3a-theme/);

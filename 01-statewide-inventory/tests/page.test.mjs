@@ -47,6 +47,6 @@ test('B3-A stylesheet locks IBM Plex and high-contrast selection', () => {
   assert.match(css, /::selection/);
   assert.match(css, /--selection-bg/);
   assert.match(css, /option:checked/);
-  assert.doesNotMatch(css, /Georgia|Times New Roman|Arial|Helvetica|Segoe UI|ui-monospace|fonts\.googleapis/i);
+  assert.doesNotMatch(css, /Georgia|Times New Roman|Arial|Helvetica|Segoe UI|ui-monospace|fonts\.googleapis|purple/i);
   assert.doesNotMatch(html, /Georgia|Times New Roman|fonts\.googleapis|Segoe UI/i);
 });

@@ -180,17 +180,6 @@ for (const theme of themes) {
       await page.waitForTimeout(400);
     }
     await page.locator('.theme-opt.is-active, .theme-opt[aria-pressed="true"]').first().waitFor();
-    if (pageDef.id === 'hub') {
-      await page.evaluate(() => {
-        const el = document.querySelector('h1');
-        if (!el) return;
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      });
-    }
     await shot(page, `${pageDef.id}-selected-${theme}`);
     await context.close();
   }
