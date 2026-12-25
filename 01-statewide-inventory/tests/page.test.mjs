@@ -12,6 +12,10 @@ const css = fs.readFileSync(
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../shared/b3a/b3a.css'),
   'utf8'
 );
+const govcon = fs.readFileSync(
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../shared/b3a/govcon.js'),
+  'utf8'
+);
 
 test('inventory page shows the proof, both disclaimers, and loads on open', () => {
   assert.match(html, /Sample of three entities/);
@@ -44,6 +48,20 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.doesNotMatch(meRule, /--green/);
   assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
+  assert.match(html, /SIMULATED DATA/);
+  assert.match(html, /Capability Demo \| Analyst View/);
+  assert.match(html, /id="sync-status"/);
+  assert.match(html, /id="error-banner"/);
+  assert.match(html, /b3a\/govcon\.js/);
+  assert.match(html, /MyceliumGovCon\.confirmDestructive/);
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.match(css, /@media print/);
+  assert.match(css, /\.error-banner/);
+  assert.match(css, /\.empty-state/);
+  assert.match(css, /\.govcon-dialog/);
+  assert.match(govcon, /In production this action is audit-logged/);
+  assert.match(govcon, /Last synced/);
+  assert.match(govcon, /REF-/);
 });
 
 test('B3-A stylesheet locks IBM Plex and high-contrast selection', () => {

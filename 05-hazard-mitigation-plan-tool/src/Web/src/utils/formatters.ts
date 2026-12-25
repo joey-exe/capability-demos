@@ -9,15 +9,39 @@ export function formatNumber(n: number): string {
   return n.toLocaleString('en-US');
 }
 
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+export function formatUtcStamp(iso: string | Date | null): string {
+  if (!iso) return '—';
+  const d = iso instanceof Date ? iso : new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  return (
+    `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ` +
+    `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`
+  );
+}
+
 export function formatDate(iso: string | null): string {
   if (!iso) return '-';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '-';
-  return d.toLocaleDateString('en-US', {
+  const day = d.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   });
+  return `${day} UTC`;
+}
+
+export function operatorError(prefix: string, message: string): { id: string; text: string } {
+  const id = `REF-${prefix}-${Math.floor(Math.random() * 0xffff)
+    .toString(16)
+    .toUpperCase()
+    .padStart(4, '0')}`;
+  return { id, text: `${message} Reference ID ${id}.` };
 }
 
 export interface RiskTierStyle {

@@ -38,4 +38,11 @@ test('migration page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /Not in this sample extract/);
   assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
+  assert.match(html, /SIMULATED DATA/);
+  assert.match(html, /Capability Demo \| Analyst View/);
+  assert.match(html, /id="sync-status"/);
+  assert.match(html, /id="error-banner"/);
+  assert.match(html, /b3a\/govcon\.js/);
+  assert.match(html, /MyceliumGovCon\.formatUtc/);
+  assert.match(html, /MyceliumGovCon\.confirmDestructive/);
 });

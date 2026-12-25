@@ -133,7 +133,14 @@ function hubPage() {
     <div class="command-bar-brand">
       <span class="micro-label">MYC / NCDIT · NCEM</span>
       <strong>Capability demos</strong>
+      <p class="command-bar-class">
+        <span class="class-mark">SIMULATED DATA</span>
+        <span aria-hidden="true">·</span>
+        <span class="class-role">Capability Demo | Catalog View</span>
+      </p>
     </div>
+    <div class="command-bar-tools">
+      <p class="sync-status" id="sync-status">Offline-ready</p>
     <div class="theme-switch" role="group" aria-label="Color theme">
       <button type="button" class="theme-opt" data-theme-set="daylight" aria-pressed="true" aria-label="Daylight Technical" title="Daylight Technical">
         <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M12 2.75v1.8M12 19.45v1.8M2.75 12h1.8M19.45 12h1.8M5.22 5.22l1.27 1.27M17.51 17.51l1.27 1.27M5.22 18.78l1.27-1.27M17.51 6.49l1.27-1.27"/></svg>
@@ -141,6 +148,7 @@ function hubPage() {
       <button type="button" class="theme-opt" data-theme-set="command-dark" aria-pressed="false" aria-label="Command Dark" title="Command Dark">
         <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M15.35 3.9A8.5 8.5 0 1 0 20.1 14.2 6.7 6.7 0 0 1 15.35 3.9z"/></svg>
       </button>
+    </div>
     </div>
   </header>
   <p id="theme-status" class="sr-only" aria-live="polite">Theme: Daylight Technical</p>
@@ -206,6 +214,7 @@ function hubPage() {
     </footer>
   </div>
   <script src="b3a/theme.js"></script>
+  <script src="b3a/govcon.js"></script>
 </body>
 </html>
 `;

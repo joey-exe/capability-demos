@@ -148,6 +148,51 @@ async function inspectFonts(page, label) {
   return result;
 }
 
+async function inspectGovCon(page, label) {
+  const result = await page.evaluate(() => {
+    const skip = document.querySelector('a.skip-link[href="#main-content"]');
+    const main = document.querySelector('#main-content');
+    const text = document.body.innerText;
+    const mark = /SIMULATED DATA/i.test(text);
+    const role = /Capability Demo\s*\|/i.test(text);
+    const sync = /Offline-ready/i.test(text);
+    const live = document.querySelector('[aria-live="polite"]');
+    const body = getComputedStyle(document.body);
+    let printHidesTheme = false;
+    for (const sheet of document.styleSheets) {
+      try {
+        for (const rule of sheet.cssRules) {
+          if (rule instanceof CSSMediaRule && String(rule.conditionText).includes('print')) {
+            printHidesTheme = [...rule.cssRules].some((inner) =>
+              String(inner.cssText).includes('.theme-switch')
+            );
+          }
+        }
+      } catch {
+        // Cross-origin or unreadable sheet.
+      }
+    }
+    return {
+      skip: Boolean(skip),
+      main: Boolean(main),
+      mark,
+      role,
+      sync,
+      live: Boolean(live),
+      tabular: body.fontVariantNumeric.includes('tabular-nums'),
+      printHidesTheme
+    };
+  });
+  if (!result.skip) failures.push(`${label}: missing skip-to-content link`);
+  if (!result.main) failures.push(`${label}: missing #main-content`);
+  if (!result.mark) failures.push(`${label}: missing SIMULATED DATA chrome`);
+  if (!result.role) failures.push(`${label}: missing Capability Demo | role chrome`);
+  if (!result.sync) failures.push(`${label}: missing Offline-ready / last synced`);
+  if (!result.live) failures.push(`${label}: missing aria-live=polite`);
+  if (!result.tabular) failures.push(`${label}: body is not tabular-nums (${result.tabular})`);
+  if (!result.printHidesTheme) failures.push(`${label}: print stylesheet does not hide theme chrome`);
+}
+
 async function inspectCriticality(page, label, required = true) {
   if (required) {
     await page.locator('.criticality-mission-essential').first().waitFor({ timeout: 10000 });
@@ -237,6 +282,7 @@ for (const theme of themes) {
   for (const pageDef of staticPages) {
     const { context, page } = await open(theme, pageDef.path);
     await inspectFonts(page, `${pageDef.id}/${theme}`);
+    await inspectGovCon(page, `${pageDef.id}/${theme}`);
     if (pageDef.id !== 'hub') {
       await page.click('#load-report, #load-plan, #load-roadmap').catch(() => {});
       await page.waitForTimeout(400);
@@ -258,6 +304,7 @@ for (const theme of themes) {
   await page.getByRole('button', { name: /100-County Risk Map/i }).waitFor({ timeout: 30000 });
   await page.locator('.county-path').first().waitFor({ timeout: 30000 });
   await inspectFonts(page, `05-map/${theme}`);
+  await inspectGovCon(page, `05-map/${theme}`);
 
   await page.evaluate(() => {
     const paths = [...document.querySelectorAll('.county-path')];

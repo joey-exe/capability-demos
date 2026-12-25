@@ -22,6 +22,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-synthesis: none;
+  font-variant-numeric: tabular-nums;
 }
 
 button,
@@ -1574,4 +1575,136 @@ kbd {
   padding: 0 4px;
   border-radius: var(--radius);
   background: var(--panel-alt);
+}
+
+.class-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 6px 22px;
+  background: var(--command-bg);
+  color: var(--command-muted);
+  border-bottom: 1px solid color-mix(in srgb, var(--command-ink) 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.class-strip .class-mark {
+  color: var(--command-line);
+}
+
+.class-strip .sync-status {
+  margin-left: auto;
+  color: var(--command-muted);
+}
+
+.data-table td,
+.kpi-value,
+.kpi-sub {
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-state,
+.error-banner,
+.govcon-dialog {
+  font-family: var(--font-sans);
+}
+
+.empty-state {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent-well);
+  color: var(--ink);
+}
+
+.error-banner {
+  margin: 0;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--crimson);
+  background: var(--crimson-well);
+  color: var(--crimson);
+}
+
+.govcon-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 20px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.govcon-dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.govcon-dialog .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media print {
+  :root,
+  html,
+  html[data-theme='command-dark'],
+  html[data-theme='daylight'] {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --ink-muted: #334155;
+    --command-bg: #ffffff;
+    --command-ink: #0f172a;
+    --command-muted: #334155;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .skip-link,
+  .theme-switch,
+  .primary-nav,
+  .icon-btn,
+  .persona-switcher,
+  .filter-bar,
+  .view-toggle,
+  .action-row,
+  .toast-bar,
+  button {
+    display: none !important;
+  }
+
+  .topbar,
+  .class-strip,
+  .command-bar {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none;
+    border-bottom: 1px solid #0f172a;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid #475569;
+  }
+
+  @page {
+    margin: 14mm;
+  }
 }

@@ -35,6 +35,11 @@ test('serves the inventory page and JSON report on localhost', async () => {
   const themeJs = await fetch(`http://127.0.0.1:${port}/b3a/theme.js`);
   assert.equal(themeJs.status, 200);
   assert.match(await themeJs.text(), /mycelium-b3a-theme/);
+  const govconJs = await fetch(`http://127.0.0.1:${port}/b3a/govcon.js`);
+  assert.equal(govconJs.status, 200);
+  assert.match(await govconJs.text(), /confirmDestructive/);
+  const printCss = await fetch(`http://127.0.0.1:${port}/b3a/b3a.css`);
+  assert.match(await printCss.text(), /@media print/);
   server.close();
 });
 

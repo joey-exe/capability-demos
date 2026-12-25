@@ -24,7 +24,14 @@
     <div class="command-bar-brand">
       <span class="micro-label">MYC / NCEM · DEMO-02</span>
       <strong>Legacy plan and action migration</strong>
+      <p class="command-bar-class">
+        <span class="class-mark">SIMULATED DATA</span>
+        <span aria-hidden="true">·</span>
+        <span class="class-role">Capability Demo | Analyst View</span>
+      </p>
     </div>
+    <div class="command-bar-tools">
+      <p class="sync-status" id="sync-status">Offline-ready</p>
     <div class="theme-switch" role="group" aria-label="Color theme">
       <button type="button" class="theme-opt" data-theme-set="daylight" aria-pressed="true" aria-label="Daylight Technical" title="Daylight Technical">
         <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" d="M12 2.75v1.8M12 19.45v1.8M2.75 12h1.8M19.45 12h1.8M5.22 5.22l1.27 1.27M17.51 17.51l1.27 1.27M5.22 18.78l1.27-1.27M17.51 6.49l1.27-1.27"/></svg>
@@ -32,6 +39,7 @@
       <button type="button" class="theme-opt" data-theme-set="command-dark" aria-pressed="false" aria-label="Command Dark" title="Command Dark">
         <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M15.35 3.9A8.5 8.5 0 1 0 20.1 14.2 6.7 6.7 0 0 1 15.35 3.9z"/></svg>
       </button>
+    </div>
     </div>
   </header>
   <p id="theme-status" class="sr-only" aria-live="polite">Theme: Daylight Technical</p>
@@ -43,6 +51,7 @@
       <p>Sample of eight legacy rows. Capability demo for NCEM plan and action migration.</p>
     </header>
     <main id="main-content">
+      <div id="error-banner" class="error-banner" hidden></div>
       <div class="summary" id="counts" aria-live="polite">
         <p>Source rows</p>
         <p>Plans</p>
@@ -129,6 +138,7 @@
     </footer>
   </div>
   <script src="b3a/theme.js"></script>
+  <script src="b3a/govcon.js"></script>
   <script>
     function cell(row, text, className) {
       const td = document.createElement('td');
@@ -156,9 +166,14 @@
 
     async function loadReport() {
       const status = document.getElementById('status');
+      const errorBanner = document.getElementById('error-banner');
+      errorBanner.hidden = true;
+      MyceliumGovCon.fillSkeleton(document.getElementById('plans'), 6, 3);
+      MyceliumGovCon.fillSkeleton(document.getElementById('actions'), 8, 3);
       try {
         const report = await loadJson('/api/report', 'data/report.json');
         status.textContent = 'Sample extract loaded. Capability demo.';
+        MyceliumGovCon.stampSync();
         document.getElementById('counts').replaceChildren(
           count('Source rows', report.totalRows),
           count('Plans', report.plans.length),
@@ -175,9 +190,17 @@
           cell(tr, plan.countyFips);
           cell(tr, plan.planTitle);
           cell(tr, plan.status, statusClass(plan.status));
-          cell(tr, plan.adoptionDateUtc || '');
-          cell(tr, plan.expirationDateUtc || '');
+          cell(tr, MyceliumGovCon.formatUtc(plan.adoptionDateUtc));
+          cell(tr, MyceliumGovCon.formatUtc(plan.expirationDateUtc));
           plans.append(tr);
+        }
+        if (!plans.children.length) {
+          MyceliumGovCon.emptyState(plans, {
+            title: 'No adopted plans in this snapshot',
+            body: 'Reload the bundled sample extract to restore demonstration rows.',
+            actionLabel: 'Reload sample extract',
+            onAction: loadReport
+          });
         }
         const actions = document.getElementById('actions');
         actions.replaceChildren();
@@ -214,6 +237,11 @@
         }
       } catch (error) {
         status.textContent = 'The sample extract did not load.';
+        MyceliumGovCon.showError(
+          errorBanner,
+          'The browser could not read the sample migration snapshot. Reload the page or use Reload sample extract.',
+          'MIG'
+        );
       }
     }
 
@@ -226,7 +254,14 @@
       return p;
     }
 
-    document.getElementById('load-report').addEventListener('click', loadReport);
+    document.getElementById('load-report').addEventListener('click', async () => {
+      const ok = await MyceliumGovCon.confirmDestructive({
+        title: 'Reload sample snapshot?',
+        body: 'This replaces the migration tables on this page with the bundled sample extract.',
+        confirmLabel: 'Reload snapshot'
+      });
+      if (ok) loadReport();
+    });
     document.addEventListener('DOMContentLoaded', loadReport);
   </script>
 </body>

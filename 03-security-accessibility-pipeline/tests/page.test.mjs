@@ -62,6 +62,12 @@ test('recovery page exposes the disclaimer, skip link, and a data table', () => 
   assert.match(html, /data\/audit\.json/);
   assert.match(html, /Capability demo./);
   assert.match(html, /not affiliated with or endorsed by NCDIT or NCEM/);
+  assert.match(html, /SIMULATED DATA/);
+  assert.match(html, /Capability Demo \| Analyst View/);
+  assert.match(html, /id="sync-status"/);
+  assert.match(html, /id="error-banner"/);
+  assert.match(html, /b3a\/govcon\.js/);
+  assert.match(html, /MyceliumGovCon\.confirmDestructive/);
 });
 
 test('criticality cells map urgency to crimson, yellow, and Orbital Cyan with AA contrast', () => {

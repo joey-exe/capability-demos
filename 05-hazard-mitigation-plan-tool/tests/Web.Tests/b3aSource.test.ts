@@ -35,6 +35,17 @@ describe('B3-A type and selection lock', () => {
     expect(appCss).not.toMatch(/purple/i);
   });
 
+  it('locks GovCon print, tabular numerals, and classification chrome', () => {
+    expect(b3aCss).toMatch(/font-variant-numeric: tabular-nums/);
+    expect(b3aCss).toMatch(/@media print/);
+    expect(b3aCss).toMatch(/\.error-banner/);
+    expect(b3aCss).toMatch(/\.empty-state/);
+    expect(b3aCss).toMatch(/\.govcon-dialog/);
+    expect(appCss).toMatch(/font-variant-numeric: tabular-nums/);
+    expect(appCss).toMatch(/@media print/);
+    expect(appCss).toMatch(/\.class-strip/);
+  });
+
   it('separates Very High and Relatively High badge treatments', () => {
     const vh = getRiskTier(90);
     const rh = getRiskTier(70);
