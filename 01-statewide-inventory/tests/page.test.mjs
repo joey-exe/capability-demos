@@ -29,6 +29,9 @@ test('inventory page shows the proof, both disclaimers, and loads on open', () =
   assert.match(html, /<th scope="col">/);
   assert.match(html, /data-theme-set="daylight"/);
   assert.match(html, /data-theme-set="command-dark"/);
+  assert.match(html, /aria-label="Daylight Technical"/);
+  assert.match(html, /aria-label="Command Dark"/);
+  assert.match(html, /<svg class="theme-icon"/);
   assert.match(html, /mycelium-b3a-theme/);
   assert.match(html, /b3a\/b3a\.css/);
   assert.match(css, /\.criticality-mission-essential/);

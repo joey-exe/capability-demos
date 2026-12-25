@@ -354,11 +354,6 @@ svg tspan {
   border-color: color-mix(in srgb, var(--command-ink) 22%, transparent);
 }
 
-.topbar .theme-switch .micro-label {
-  color: var(--command-muted);
-  border-right-color: color-mix(in srgb, var(--command-ink) 18%, transparent);
-}
-
 .topbar .theme-opt {
   color: var(--command-ink);
   border-right-color: color-mix(in srgb, var(--command-ink) 18%, transparent);
